@@ -132,7 +132,7 @@ export function Step2GuestInfo({ data, update, onBack, onNext }: Props) {
               id={fid("cruise-line")}
               type="text"
               className="form-input"
-              placeholder="e.g. Royal Caribbean"
+              placeholder={es ? "ej. Royal Caribbean" : "e.g. Royal Caribbean"}
               value={data.cruiseName || ""}
               onChange={(e) => update({ cruiseName: e.target.value })}
             />
@@ -143,7 +143,7 @@ export function Step2GuestInfo({ data, update, onBack, onNext }: Props) {
               id={fid("ship")}
               type="text"
               className="form-input"
-              placeholder="e.g. Symphony of the Seas"
+              placeholder={es ? "ej. Symphony of the Seas" : "e.g. Symphony of the Seas"}
               value={data.cruiseShip || ""}
               onChange={(e) => update({ cruiseShip: e.target.value })}
             />
