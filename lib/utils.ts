@@ -12,9 +12,14 @@ export function formatCurrency(amount: number) {
   }).format(amount);
 }
 
-export function formatDate(date: Date | string) {
+/**
+ * `locale` is optional and defaults to en-US, so every existing call site
+ * keeps its exact output. Pass "es" to get "sábado, 12 de diciembre de 2026"
+ * instead of "Saturday, December 12, 2026" on Spanish pages.
+ */
+export function formatDate(date: Date | string, locale: string = "en-US") {
   const d = typeof date === "string" ? new Date(date + "T12:00:00") : date;
-  return d.toLocaleDateString("en-US", {
+  return d.toLocaleDateString(locale === "es" ? "es-MX" : locale, {
     weekday: "long",
     year: "numeric",
     month: "long",

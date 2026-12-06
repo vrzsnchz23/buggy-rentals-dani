@@ -62,7 +62,14 @@ export async function generateMetadata({
   return {
     title: {
       default: t("homeTitle"),
-      template: `%s | Buggy Rentals with Dani – Cozumel`,
+      // 20 characters, not 35. The old suffix was
+      // " | Buggy Rentals with Dani – Cozumel", which pushed every interior
+      // page past the ~60 characters Google actually displays: the cruise
+      // page measured 101 and lost both "Near Puerta Maya Port" and the
+      // brand to the ellipsis. Interior titles already say Cozumel, so
+      // repeating it in the suffix spent the budget twice. This is the
+      // brand form the home page already uses.
+      template: `%s | Buggy with Dani`,
     },
     description: t("homeDescription"),
     // No `keywords`: every search engine has ignored the meta keywords tag for

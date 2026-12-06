@@ -126,7 +126,7 @@ export default function DashboardVerifyPage() {
           <button
             onClick={resend}
             disabled={resending}
-            className="w-full text-sm text-gray-400 hover:text-[#1B4F72] transition-colors py-2"
+            className="w-full text-sm text-[#5A616B] hover:text-[#1B4F72] transition-colors py-2"
           >
             {isEs ? "¿No recibiste el código? Reenviar" : "Didn't receive it? Resend code"}
           </button>

@@ -18,8 +18,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     locale,
     path: "/cruise-excursion",
     title: isEs
-      ? "Excursión de Crucero en Cozumel – Renta de Buggy Cerca de Puerta Maya"
-      : "Cozumel Cruise Excursion – Buggy Rental Near Puerta Maya Port",
+      ? "Excursión de Crucero en Cozumel en Buggy"
+      : "Cozumel Cruise Excursion by Buggy",
     description: isEs
       ? "Salta la excursión del barco. Renta un buggy en Cozumel por $99/día por vehículo — menos de $20 por persona. A 5 minutos caminando de Puerta Maya y SSA. Seguro incluido."
       : "Skip the ship excursion. Rent a buggy in Cozumel for $99/day per buggy — less than $20/person. 5-min walk from Puerta Maya & SSA ports. Insurance included.",
@@ -223,7 +223,7 @@ export default async function CruiseExcursionPage() {
                 href="https://wa.me/529872743477?text=Hi!%20I%27m%20arriving%20on%20a%20cruise%20and%20want%20to%20book%20a%20buggy"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-black text-base px-6 py-4 rounded-2xl transition-all hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 bg-[#157038] hover:bg-[#0F5F2B] text-white font-black text-base px-6 py-4 rounded-2xl transition-all hover:-translate-y-0.5"
               >
                 💬 {isEs ? "WhatsApp a Dani" : "WhatsApp Dani"}
               </a>
@@ -279,13 +279,13 @@ export default async function CruiseExcursionPage() {
                     {item.badge && (
                       <div className="absolute -top-2 -right-2 bg-[#C05232] text-white text-xs font-black px-3 py-1 rounded-full">{item.badge}</div>
                     )}
-                    <div className="text-3xl font-black text-[#7FB5B5] mb-1">{item.time}</div>
+                    <div className="text-3xl font-black text-[#9ED0D0] mb-1">{item.time}</div>
                     <div className="text-white font-bold text-sm mb-2">{item.label}</div>
-                    <p className="text-white/60 text-sm leading-relaxed">{item.desc}</p>
+                    <p className="text-white/85 text-sm leading-relaxed">{item.desc}</p>
                   </div>
                 ))}
               </div>
-              <p className="text-white/40 text-sm mt-6">
+              <p className="text-white/75 text-sm mt-6">
                 {isEs
                   ? "* La mayoría de las escalas te dan un día completo en la isla — tiempo más que suficiente."
                   : "* Most cruise stops give you a full day on the island — more than enough time for the full experience."}
@@ -299,7 +299,7 @@ export default async function CruiseExcursionPage() {
               <h2 className="text-3xl sm:text-4xl font-black text-[#1B4F72]">
                 {isEs ? "¿Qué incluye?" : "What's Included"}
               </h2>
-              <p className="text-gray-400 mt-2">
+              <p className="text-[#5A616B] mt-2">
                 {isEs ? "Sin letra chica. Sin sorpresas." : "No fine print. No surprises."}
               </p>
             </div>
@@ -361,7 +361,7 @@ export default async function CruiseExcursionPage() {
               <h2 className="text-3xl font-black mb-3">
                 {isEs ? "Tu barco sale hoy. Aprovecha el día." : "Your Ship Docks Today. Make It Count."}
               </h2>
-              <p className="text-white/80 max-w-lg mx-auto mb-8 text-lg">
+              <p className="text-white max-w-lg mx-auto mb-8 text-lg">
                 {isEs
                   ? "Solo $25 de depósito. Cancelación gratuita 48 horas antes. La reserva toma menos de 2 minutos."
                   : "Just $25 deposit. Free cancellation 48 hours before. Booking takes under 3 minutes."}
@@ -372,7 +372,7 @@ export default async function CruiseExcursionPage() {
               >
                 {isEs ? `Reservar ahora — $${VEHICLES.buggy.price}/día →` : `Book Now — $${VEHICLES.buggy.price}/day →`}
               </Link>
-              <p className="text-white/50 text-sm mt-4">
+              <p className="text-white text-sm mt-4">
                 {isEs ? "Sin tarjeta de crédito hasta el checkout" : "No credit card required until checkout"}
               </p>
             </div>
@@ -401,14 +401,14 @@ export default async function CruiseExcursionPage() {
             </div>
 
             <div className="mt-8 text-center">
-              <p className="text-gray-400 text-sm mb-3">
+              <p className="text-[#5A616B] text-sm mb-3">
                 {isEs ? "¿Más preguntas?" : "Still have questions?"}
               </p>
               <a
                 href="https://wa.me/529872743477?text=Hi!%20I%27m%20arriving%20on%20a%20cruise%20and%20have%20a%20question%20about%20buggy%20rentals"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold px-6 py-3 rounded-xl transition-all hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 bg-[#157038] hover:bg-[#0F5F2B] text-white font-bold px-6 py-3 rounded-xl transition-all hover:-translate-y-0.5"
               >
                 💬 {isEs ? "WhatsApp a Dani" : "WhatsApp Dani"}
               </a>

@@ -166,7 +166,7 @@ export default function DashboardPage() {
               {isEs ? "Mis Reservaciones" : "My Bookings"}
             </h2>
             {data?.bookings.length === 0 && (
-              <div className="bg-white rounded-2xl p-8 text-center text-gray-400 shadow-sm">
+              <div className="bg-white rounded-2xl p-8 text-center text-[#5A616B] shadow-sm">
                 <Car className="w-10 h-10 mx-auto mb-3 text-gray-300" />
                 <p>{isEs ? "Aún no tienes reservaciones" : "No bookings yet"}</p>
                 <a href={`/${locale}/book`} className="mt-4 inline-block text-[#C05232] font-semibold text-sm hover:underline">
@@ -181,7 +181,7 @@ export default function DashboardPage() {
                     <div className="font-bold text-[#0F2035] text-sm">
                       {b.rentalDate}{b.returnDate ? ` → ${b.returnDate}` : ""}
                     </div>
-                    <div className="text-xs text-gray-400 mt-0.5">#{b.id.slice(-8).toUpperCase()}</div>
+                    <div className="text-xs text-[#5A616B] mt-0.5">#{b.id.slice(-8).toUpperCase()}</div>
                   </div>
                   <StatusBadge status={b.status} />
                 </div>
@@ -194,7 +194,7 @@ export default function DashboardPage() {
                   ))}
                 </div>
                 <div className="mt-3 pt-3 border-t border-gray-100 flex justify-between text-sm">
-                  <span className="text-gray-400">{isEs ? "Total" : "Total"}</span>
+                  <span className="text-[#5A616B]">{isEs ? "Total" : "Total"}</span>
                   <span className="font-bold text-[#C05232] text-base">{b.totalAmount}</span>
                 </div>
               </div>
@@ -216,7 +216,7 @@ export default function DashboardPage() {
               </p>
             </div>
             {data?.coupons.length === 0 && (
-              <div className="bg-white rounded-2xl p-8 text-center text-gray-400 shadow-sm">
+              <div className="bg-white rounded-2xl p-8 text-center text-[#5A616B] shadow-sm">
                 <Ticket className="w-10 h-10 mx-auto mb-3 text-gray-300" />
                 <p>{isEs ? "Próximamente más cupones" : "More coupons coming soon"}</p>
               </div>
@@ -234,7 +234,7 @@ export default function DashboardPage() {
                   <p className="text-gray-600 text-sm mb-4">{c.description}</p>
                   {c.code && (
                     <div className="bg-[#F5F0EB] rounded-xl p-3 text-center">
-                      <div className="text-xs text-gray-400 mb-1">{isEs ? "Tu código" : "Your code"}</div>
+                      <div className="text-xs text-[#5A616B] mb-1">{isEs ? "Tu código" : "Your code"}</div>
                       <div className="font-mono font-bold text-[#1B4F72] text-xl tracking-widest">{c.code}</div>
                     </div>
                   )}
@@ -244,7 +244,7 @@ export default function DashboardPage() {
                     </div>
                   )}
                   {c.validUntil && (
-                    <div className="text-xs text-gray-400 mt-3 text-right">
+                    <div className="text-xs text-[#5A616B] mt-3 text-right">
                       {isEs ? "Válido hasta:" : "Valid until:"} {new Date(c.validUntil).toLocaleDateString()}
                     </div>
                   )}
@@ -268,7 +268,7 @@ export default function DashboardPage() {
               </p>
             </div>
             {data?.resources.length === 0 && (
-              <div className="bg-white rounded-2xl p-8 text-center text-gray-400 shadow-sm">
+              <div className="bg-white rounded-2xl p-8 text-center text-[#5A616B] shadow-sm">
                 <PlayCircle className="w-10 h-10 mx-auto mb-3 text-gray-300" />
                 <p>{isEs ? "Próximamente videos" : "Videos coming soon"}</p>
               </div>
@@ -325,7 +325,7 @@ export default function DashboardPage() {
 
             <div className="flex-1 bg-white rounded-2xl shadow-sm overflow-y-auto p-4 space-y-3 min-h-0">
               {messages.length === 0 && (
-                <div className="flex flex-col items-center justify-center h-full text-gray-400">
+                <div className="flex flex-col items-center justify-center h-full text-[#5A616B]">
                   <MessageCircle className="w-10 h-10 mb-3 text-gray-300" />
                   <p className="text-sm">{isEs ? "Inicia la conversación" : "Start the conversation"}</p>
                 </div>
@@ -341,7 +341,7 @@ export default function DashboardPage() {
                       <div className="text-xs font-bold text-[#1B4F72] mb-1">Dani 🌴</div>
                     )}
                     <p className="leading-relaxed">{m.content}</p>
-                    <div className={`text-xs mt-1 ${m.fromAdmin ? "text-gray-400" : "text-white/60"}`}>
+                    <div className={`text-xs mt-1 ${m.fromAdmin ? "text-[#5A616B]" : "text-white/60"}`}>
                       {new Date(m.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                     </div>
                   </div>

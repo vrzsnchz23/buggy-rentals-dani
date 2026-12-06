@@ -1,43 +1,99 @@
+import type { Metadata } from "next";
 import { Navbar } from "@/components/Navbar";
 import { BUSINESS } from "@/lib/business";
 import { Footer } from "@/components/Footer";
 import { db } from "@/lib/db";
 import { formatCurrency, formatDate, parseItems, VEHICLES } from "@/lib/utils";
-import { CheckCircle, MessageCircle, Calendar } from "lucide-react";
+import { CheckCircle, MessageCircle } from "lucide-react";
 import Link from "next/link";
-import { getLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { PurchaseEvent } from "@/components/PurchaseEvent";
+
+/**
+ * Never index this. The page renders a real guest’s name, contact and
+ * itinerary from a URL that only needs a booking id, and it carries no
+ * value in search. It is not in the sitemap, but nothing stopped a crawler
+ * that found the URL some other way — a shared link, a referrer header —
+ * from indexing someone’s reservation.
+ */
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
 
 interface Props {
   searchParams: Promise<{ id?: string; session_id?: string }>;
 }
 
+/**
+ * The page every paying guest lands on — and, until this pass, the only public
+ * page with no translations at all. It called `getLocale()` and used the result
+ * for one link href while every visible word stayed in English, so a guest who
+ * booked in Spanish was thanked in English. Its summary labels were
+ * `text-gray-400` on the cream card: 2.30:1, against the 4.5:1 minimum, which
+ * made the receipt itself the hardest thing on the site to read.
+ */
 export default async function ConfirmationPage({ searchParams }: Props) {
   const { id } = await searchParams;
   const locale = await getLocale();
+  const t = await getTranslations("booking");
   const whatsapp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "+529872743477";
+  const waDigits = whatsapp.replace(/\D/g, "");
+  const es = locale === "es";
 
-  if (!id) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <p className="text-gray-500">Booking not found.</p>
-      </div>
-    );
-  }
+  const booking = id ? await db.booking.findUnique({ where: { id } }) : null;
 
-  const booking = await db.booking.findUnique({ where: { id } });
-
+  // A missing or unknown id used to render one grey sentence on a blank page:
+  // no navbar, no footer, no way to reach anyone. That is the worst possible
+  // dead end, because the most likely visitor is someone who just paid and
+  // whose return link lost its id. Give them the one thing they need.
   if (!booking) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <p className="text-gray-500">Booking not found.</p>
-      </div>
+      <>
+        <Navbar />
+        <main className="min-h-screen bg-[#F5F0EB] pt-24 pb-16">
+          <div className="max-w-md mx-auto px-4 sm:px-6">
+            <div className="bg-white rounded-2xl shadow-xl p-8 text-center">
+              <h1 className="text-2xl font-black text-[#1B4F72] mb-3">{t("notFoundTitle")}</h1>
+              <p className="text-sm text-[#44505E] mb-6">{t("notFoundBody")}</p>
+              <a
+                href={`https://wa.me/${waDigits}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 bg-[#157038] hover:bg-[#0F5F2B] text-white font-bold py-3 px-4 rounded-xl transition-colors min-h-11"
+              >
+                <MessageCircle className="w-4 h-4 fill-current stroke-none" aria-hidden="true" />
+                {t("whatsappUs")}
+              </a>
+              <Link
+                href={`/${locale}`}
+                className="mt-3 flex items-center justify-center gap-2 bg-[#F5F0EB] hover:bg-gray-200 text-[#1B4F72] font-bold py-3 px-4 rounded-xl transition-colors min-h-11"
+              >
+                {t("backHome")}
+              </Link>
+            </div>
+          </div>
+        </main>
+        <Footer />
+      </>
     );
   }
 
-  const waMsg = encodeURIComponent(
-    `Hi! I just booked a buggy rental. Confirmation #${booking.id.slice(-8).toUpperCase()}`
-  );
+  const code = booking.id.slice(-8).toUpperCase();
+  const waMsg = encodeURIComponent(t("confirmWhatsappPrefill", { code }));
+
+  const paymentLabel =
+    booking.paymentMethod === "cash"
+      ? t("confirmPaidCash")
+      : booking.paymentMethod === "online_deposit"
+      ? `${t("confirmPaidDeposit")} (${formatCurrency(booking.depositAmount)})`
+      : t("confirmPaidFull");
+
+  const arrival = booking.cruiseArrival
+    ? new Date(booking.cruiseArrival).toLocaleTimeString(es ? "es-MX" : "en-US", {
+        hour: "2-digit",
+        minute: "2-digit",
+      })
+    : null;
 
   return (
     <>
@@ -47,81 +103,98 @@ export default async function ConfirmationPage({ searchParams }: Props) {
       <main className="min-h-screen bg-[#F5F0EB] pt-24 pb-16">
         <div className="max-w-xl mx-auto px-4 sm:px-6">
           <div className="bg-white rounded-2xl shadow-xl p-8 text-center">
-            {/* Success icon */}
+            {/* Success icon. green-500 on green-100 measured 2.07:1, under the
+                3:1 a non-text indicator needs; #157038 is the green the rest
+                of the site settled on. */}
             <div className="w-20 h-20 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-6">
-              <CheckCircle className="w-10 h-10 text-green-500" />
+              <CheckCircle className="w-10 h-10 text-[#157038]" aria-hidden="true" />
             </div>
 
-            <h1 className="text-3xl font-black text-[#1B4F72] mb-2">You&apos;re all set!</h1>
-            <p className="text-gray-500 mb-6">
-              We sent a confirmation to <strong>{booking.guestEmail}</strong>
+            <h1 className="text-3xl font-black text-[#1B4F72] mb-2">{t("successTitle")}</h1>
+            <p className="text-[#5A616B] mb-6">
+              {t("confirmSentTo")} <strong className="text-[#44505E]">{booking.guestEmail}</strong>
             </p>
 
             {/* Confirmation number */}
             <div className="bg-[#1B4F72] text-white rounded-xl p-4 mb-6">
-              <div className="text-xs text-gray-300 mb-1">Confirmation Number</div>
-              <div className="text-2xl font-black tracking-widest">
-                #{booking.id.slice(-8).toUpperCase()}
-              </div>
+              <div className="text-xs text-gray-300 mb-1">{t("confirmationNumber")}</div>
+              <div className="text-2xl font-black tracking-widest">#{code}</div>
             </div>
 
             {/* Booking details */}
             <div className="bg-[#F5F0EB] rounded-xl p-4 text-sm text-left space-y-2 mb-6">
               <Detail
-                label="Date"
-                value={booking.returnDate ? `${formatDate(booking.rentalDate)} → ${formatDate(booking.returnDate)}` : formatDate(booking.rentalDate)}
-              />
-              {parseItems(booking.items).filter((i) => i.qty > 0).map((item, idx) => (
-                <Detail key={idx} label={`${item.qty}× ${VEHICLES[item.type].label}`} value={formatCurrency(item.subtotal)} />
-              ))}
-              <Detail label="Pickup" value={booking.deliveryType === "pickup" ? "Meeting Point across the Street from the port" : `Hotel: ${booking.hotelName}`} />
-              <Detail label="Total" value={formatCurrency(booking.totalAmount)} />
-              <Detail
-                label="Payment"
+                label={t("date")}
                 value={
-                  booking.paymentMethod === "cash"
-                    ? "Cash on pickup"
-                    : booking.paymentMethod === "online_deposit"
-                    ? `Deposit paid (${formatCurrency(booking.depositAmount)})`
-                    : "Fully paid online"
+                  booking.returnDate
+                    ? `${formatDate(booking.rentalDate, locale)} → ${formatDate(booking.returnDate, locale)}`
+                    : formatDate(booking.rentalDate, locale)
                 }
               />
+              {parseItems(booking.items)
+                .filter((i) => i.qty > 0)
+                .map((item, idx) => (
+                  <Detail
+                    key={idx}
+                    label={`${item.qty}× ${es ? VEHICLES[item.type].labelEs : VEHICLES[item.type].label}`}
+                    value={formatCurrency(item.subtotal)}
+                  />
+                ))}
+              <Detail
+                label={t("confirmPickup")}
+                value={
+                  booking.deliveryType === "pickup"
+                    ? t("confirmMeetingPoint")
+                    : `${es ? "Hotel" : "Hotel"}: ${booking.hotelName}`
+                }
+              />
+              <Detail label={t("totalPrice")} value={formatCurrency(booking.totalAmount)} />
+              <Detail label={t("confirmPayment")} value={paymentLabel} />
             </div>
 
             {/* Actions */}
             <div className="flex flex-col sm:flex-row gap-3">
               <a
-                href={`https://wa.me/${whatsapp.replace(/\D/g, "")}?text=${waMsg}`}
+                href={`https://wa.me/${waDigits}?text=${waMsg}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-4 rounded-xl transition-colors"
+                className="flex-1 flex items-center justify-center gap-2 bg-[#157038] hover:bg-[#0F5F2B] text-white font-bold py-3 px-4 rounded-xl transition-colors min-h-11"
               >
-                <MessageCircle className="w-4 h-4" />
-                WhatsApp Us
+                <MessageCircle className="w-4 h-4 fill-current stroke-none" aria-hidden="true" />
+                {t("whatsappUs")}
               </a>
               <Link
                 href={`/${locale}`}
-                className="flex-1 flex items-center justify-center gap-2 bg-[#F5F0EB] hover:bg-gray-200 text-[#1B4F72] font-bold py-3 px-4 rounded-xl transition-colors"
+                className="flex-1 flex items-center justify-center gap-2 bg-[#F5F0EB] hover:bg-gray-200 text-[#1B4F72] font-bold py-3 px-4 rounded-xl transition-colors min-h-11"
               >
-                Back to Home
+                {t("backHome")}
               </Link>
             </div>
           </div>
 
           {/* Info box */}
-          <div className="mt-6 bg-[#1B4F72]/5 border border-[#1B4F72]/10 rounded-xl p-4 text-sm text-gray-600">
-            <strong className="text-[#1B4F72]">What&apos;s next?</strong>
-            <ul className="mt-2 space-y-1 text-sm">
-              <li>📧 Check your email for the full confirmation</li>
-              <li>📱 We&apos;ll WhatsApp you the day before with details</li>
+          <div className="mt-6 bg-[#1B4F72]/5 border border-[#1B4F72]/10 rounded-xl p-4 text-sm text-[#44505E]">
+            <strong className="text-[#1B4F72]">{t("whatsNext")}</strong>
+            <ul className="mt-2 space-y-1">
+              <li>📧 {t("nextEmail")}</li>
+              <li>📱 {t("nextWhatsapp")}</li>
               {booking.deliveryType === "hotel_delivery" ? (
-                <li>🏨 We&apos;ll deliver to <strong>{booking.hotelName}</strong> on your rental day</li>
+                <li>🏨 {t("nextDeliver", { hotel: booking.hotelName ?? "" })}</li>
               ) : (
-                <li>📍 <a href={BUSINESS.googleMapsUrl} target="_blank" rel="noopener noreferrer" className="underline text-[#1B4F72]">Meet us across from Puerta Maya & SSA ports</a>
-                  {booking.cruiseArrival ? ` — your ship arrives around ${new Date(booking.cruiseArrival).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}` : " — we open at 8:00 AM"}
+                <li>
+                  📍{" "}
+                  <a
+                    href={BUSINESS.googleMapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline text-[#1B4F72]"
+                  >
+                    {t("nextMeet")}
+                  </a>
+                  {arrival ? ` — ${t("nextShipArrives", { time: arrival })}` : ` — ${t("nextWeOpen")}`}
                 </li>
               )}
-              <li>🪪 Bring your driver&apos;s license on the day</li>
+              <li>🪪 {t("nextLicense")}</li>
             </ul>
           </div>
         </div>
@@ -134,8 +207,9 @@ export default async function ConfirmationPage({ searchParams }: Props) {
 function Detail({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex justify-between gap-4">
-      <span className="text-gray-400">{label}</span>
-      <span className="font-medium text-gray-800 text-right">{value}</span>
+      {/* text-gray-400 measured 2.30:1 on this cream card. */}
+      <span className="text-[#5A616B]">{label}</span>
+      <span className="font-medium text-[#1f2937] text-right">{value}</span>
     </div>
   );
 }

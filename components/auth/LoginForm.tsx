@@ -93,7 +93,7 @@ export function LoginForm({ locale, error }: { locale: string; error?: string })
         disabled={loadingGoogle}
         className="w-full flex items-center justify-center gap-3 bg-white hover:bg-gray-50 border-2 border-gray-200 hover:border-gray-300 text-gray-700 font-semibold py-3 rounded-xl transition-all shadow-sm disabled:opacity-50"
       >
-        {loadingGoogle ? <Loader2 className="w-5 h-5 animate-spin text-gray-400" /> : (
+        {loadingGoogle ? <Loader2 className="w-5 h-5 animate-spin text-[#5A616B]" /> : (
           <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24">
             <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
             <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
@@ -107,7 +107,7 @@ export function LoginForm({ locale, error }: { locale: string; error?: string })
       {/* Divider */}
       <div className="flex items-center gap-3">
         <div className="flex-1 h-px bg-gray-200" />
-        <span className="text-xs text-gray-400 font-medium">{isEs ? "o con tu correo" : "or with your email"}</span>
+        <span className="text-xs text-[#5A616B] font-medium">{isEs ? "o con tu correo" : "or with your email"}</span>
         <div className="flex-1 h-px bg-gray-200" />
       </div>
 
@@ -115,7 +115,7 @@ export function LoginForm({ locale, error }: { locale: string; error?: string })
       {!codeSent ? (
         <form onSubmit={sendCode} className="space-y-3">
           <div className="relative">
-            <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+            <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#5A616B]" />
             <input
               type="email"
               className="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1B4F72]/20 focus:border-[#1B4F72] text-sm"
@@ -167,14 +167,14 @@ export function LoginForm({ locale, error }: { locale: string; error?: string })
 
           <button
             onClick={() => { setCodeSent(false); setCode(["", "", "", "", "", ""]); setFormError(""); }}
-            className="w-full text-xs text-gray-400 hover:text-gray-600 transition-colors py-1"
+            className="w-full text-xs text-[#5A616B] hover:text-gray-600 transition-colors py-1"
           >
             {isEs ? "← Cambiar correo" : "← Change email"}
           </button>
         </div>
       )}
 
-      <p className="text-xs text-gray-400 text-center">
+      <p className="text-xs text-[#5A616B] text-center">
         {isEs
           ? "Usa el correo con el que hiciste tu reservación"
           : "Use the email you booked with to see your reservations"}

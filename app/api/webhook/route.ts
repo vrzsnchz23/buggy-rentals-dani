@@ -61,6 +61,10 @@ async function sendConfirmationEmail(booking: {
 }) {
   const locale = booking.locale || "en";
   const isEs = locale === "es";
+  // The template already picked the language for the labels; the date was
+  // still rendered en-US, so a Spanish confirmation read "Fecha: Saturday,
+  // December 12, 2026".
+  const emailLocale = isEs ? "es" : "en-US";
   const confirmNum = booking.id.slice(-8).toUpperCase();
   const cartItems = parseItems(booking.items);
 
@@ -94,7 +98,7 @@ async function sendConfirmationEmail(booking: {
     </div>
 
     <table style="width:100%;border-collapse:collapse;font-size:14px">
-      <tr><td style="padding:8px 0;color:#9ca3af;border-bottom:1px solid #f3f4f6">${isEs ? "Fecha" : "Date"}</td><td style="padding:8px 0;font-weight:600;color:#1a1a1a;text-align:right;border-bottom:1px solid #f3f4f6">${booking.returnDate ? `${formatDate(booking.rentalDate)} → ${formatDate(booking.returnDate)}` : formatDate(booking.rentalDate)}</td></tr>
+      <tr><td style="padding:8px 0;color:#9ca3af;border-bottom:1px solid #f3f4f6">${isEs ? "Fecha" : "Date"}</td><td style="padding:8px 0;font-weight:600;color:#1a1a1a;text-align:right;border-bottom:1px solid #f3f4f6">${booking.returnDate ? `${formatDate(booking.rentalDate, emailLocale)} → ${formatDate(booking.returnDate, emailLocale)}` : formatDate(booking.rentalDate, emailLocale)}</td></tr>
       ${itemsHtml}
       <tr><td style="padding:8px 0;color:#9ca3af;border-bottom:1px solid #f3f4f6">${isEs ? "Recogida" : "Pickup"}</td><td style="padding:8px 0;font-weight:600;color:#1a1a1a;text-align:right;border-bottom:1px solid #f3f4f6">${booking.deliveryType === "pickup" ? (isEs ? "Punto de encuentro frente al puerto" : "Meeting Point across the Street from the port") : `Hotel: ${booking.hotelName}`}</td></tr>
       ${booking.cruiseArrival ? `<tr><td style="padding:8px 0;color:#9ca3af;border-bottom:1px solid #f3f4f6">${isEs ? "Hora de llegada al puerto" : "Port Arrival Time"}</td><td style="padding:8px 0;font-weight:600;color:#E8836A;text-align:right;border-bottom:1px solid #f3f4f6">${new Date(booking.cruiseArrival).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</td></tr>` : ""}

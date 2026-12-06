@@ -4,7 +4,7 @@ import { type BookingData } from "./BookingWizard";
 import { VEHICLES, VEHICLE_ORDER, calcCartDeposit, formatCurrency, type VehicleType, type CartItem } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
 import { DatePicker, DateRangePicker } from "@/components/ui/DatePicker";
-import { MapPin, Hotel, Minus, Plus, Ship, Home } from "lucide-react";
+import { MapPin, Hotel, Minus, Plus, Ship, Home, ShieldCheck } from "lucide-react";
 
 interface Props {
   data: BookingData;
@@ -380,6 +380,14 @@ export function Step1DateGroup({ data, update, updateWith, onNext }: Props) {
           </div>
         </div>
       )}
+
+      {/* Written policy (terms §3), surfaced where someone decides whether to
+          start at all. Every selling page on the site promises free
+          cancellation; the booking form was the one page that did not. */}
+      <p className="flex items-start justify-center gap-2 rounded-xl bg-[#7FB5B5]/10 px-4 py-3 text-sm font-semibold text-[#1B4F72]">
+        <ShieldCheck className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
+        {t("reassureCancel")}
+      </p>
 
       <div className="space-y-2">
         {missing.length > 0 && (

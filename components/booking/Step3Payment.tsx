@@ -3,7 +3,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { type BookingData } from "./BookingWizard";
 import { Button } from "@/components/ui/Button";
 import { formatCurrency, formatDate, VEHICLES } from "@/lib/utils";
-import { ChevronLeft, CreditCard, Banknote, AlertCircle } from "lucide-react";
+import { ChevronLeft, CreditCard, Banknote, AlertCircle, ShieldCheck, Ship } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface Props {
@@ -15,21 +15,26 @@ interface Props {
   error: string;
 }
 
-const WAIVER_TEXT = `By renting a buggy from Buggy Rentals with Dani, you agree to:
-
-1. ELIGIBILITY: You must hold a valid driver's license and be at least 18 years old.
-2. SAFE OPERATION: Operate the vehicle safely, following all Mexican traffic laws and road signs.
-3. RESPONSIBILITY: You are responsible for any traffic violations, fines, or tickets incurred during your rental period.
-4. VEHICLE CONDITION: Return the buggy in the same condition as received. You are liable for any damages caused by negligence or accidents not covered by liability insurance.
-5. INSURANCE: Liability insurance is included and covers third-party property damage and bodily injury in full. It does NOT cover damage to the rental vehicle itself. Optional collision coverage for the vehicle, covering 90% of its value, is available on request — ask us before you drive away.
-6. FUEL: Vehicles are delivered with a full tank of gas. The customer is responsible for returning the vehicle with a full tank. A fueling fee will apply if the tank is not full upon return.
-7. NO-SHOW POLICY: Deposits are non-refundable in the event of a no-show. Cancellations made more than 48 hours in advance will receive a full refund.
-8. PROHIBITION: No off-road driving, no driving under the influence of alcohol or substances.
-9. JURISDICTION: This agreement is subject to the laws of Mexico.`;
+/**
+ * The rental agreement shown here is the one at /[locale]/terms, read from the
+ * same translation file.
+ *
+ * It used to be a second copy, hard-coded in English, and the two had drifted:
+ * the copy here never mentioned the full refund when a cruise ship fails to
+ * dock, said only that "a fueling fee will apply" where the real terms name
+ * the amount, and offered optional collision coverage that the terms do not
+ * describe at all. It also rendered in English on /es, so a Spanish-speaking
+ * guest ticked "I have read and agree" on a contract they could not read.
+ *
+ * One source, both languages, no drift.
+ */
 
 export function Step3Payment({ data, update, onBack, onSubmit, loading, error }: Props) {
   const t = useTranslations("booking");
-  const es = useLocale() === "es";
+  const terms = useTranslations("terms");
+  const sections = terms.raw("sections") as Array<{ heading: string; body: string }>;
+  const locale = useLocale();
+  const es = locale === "es";
 
   const payMethods: Array<{
     id: BookingData["paymentMethod"];
@@ -75,7 +80,7 @@ export function Step3Payment({ data, update, onBack, onSubmit, loading, error }:
         <div className="font-bold text-[#1B4F72] text-base mb-3">{es ? "Resumen de tu reserva" : "Booking Summary"}</div>
         <Row
           label={es ? "Fecha" : "Date"}
-          value={data.returnDate ? `${formatDate(data.rentalDate)} → ${formatDate(data.returnDate)}` : formatDate(data.rentalDate)}
+          value={data.returnDate ? `${formatDate(data.rentalDate, locale)} → ${formatDate(data.returnDate, locale)}` : formatDate(data.rentalDate, locale)}
         />
         {data.items.filter((i) => i.qty > 0).map((item, idx) => (
           <Row
@@ -90,8 +95,23 @@ export function Step3Payment({ data, update, onBack, onSubmit, loading, error }:
         {data.cruiseShip && <Row label={es ? "Crucero" : "Cruise"} value={`${data.cruiseName} · ${data.cruiseShip}`} />}
         <div className="border-t border-gray-200 pt-2 mt-2 flex justify-between font-black text-[#1B4F72]">
           <span>Total</span>
-          <span className="text-[#C05232]">{formatCurrency(data.totalAmount)}</span>
+          <span className="text-[#A8411F]">{formatCurrency(data.totalAmount)}</span>
         </div>
+      </div>
+
+      {/* The two promises a cruise passenger actually hesitates over, at the
+          moment they hesitate. Both are written policy (terms §3); the
+          ship-does-not-dock refund was buried there and appeared nowhere in
+          the funnel, which is the one place it changes a decision. */}
+      <div className="rounded-xl border border-[#7FB5B5]/50 bg-[#7FB5B5]/10 p-4 space-y-1.5">
+        <p className="flex items-start gap-2 text-sm font-semibold text-[#1B4F72]">
+          <ShieldCheck className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
+          {t("reassureCancel")}
+        </p>
+        <p className="flex items-start gap-2 text-sm text-[#44505E]">
+          <Ship className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
+          {t("reassureShip")}
+        </p>
       </div>
 
       {/* Payment method */}
@@ -121,7 +141,7 @@ export function Step3Payment({ data, update, onBack, onSubmit, loading, error }:
                 <div className="text-xs text-[#5A616B] mt-0.5">{method.desc}</div>
               </div>
               {method.amount > 0 && (
-                <div className="font-bold text-[#C05232] text-sm shrink-0">
+                <div className="font-bold text-[#A8411F] text-sm shrink-0">
                   {formatCurrency(method.amount)}
                 </div>
               )}
@@ -134,8 +154,23 @@ export function Step3Payment({ data, update, onBack, onSubmit, loading, error }:
       <div>
         <label className="form-label">{t("waiver")}</label>
         <div className="border-2 border-gray-200 rounded-xl p-4 h-48 overflow-y-auto text-xs text-[#44505E] leading-relaxed mb-3 whitespace-pre-line">
-          {WAIVER_TEXT}
+          {sections.map((sec, i) => (
+            <div key={i} className={i > 0 ? "mt-3" : undefined}>
+              <p className="font-semibold text-[#1B4F72]">{sec.heading}</p>
+              <p>{sec.body}</p>
+            </div>
+          ))}
         </div>
+        <p className="text-xs text-[#5A616B] mb-3">
+          <a
+            href={`/${es ? "es" : "en"}/terms`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-2 hover:text-[#1B4F72]"
+          >
+            {t("readFullTerms")} ↗
+          </a>
+        </p>
         <label
           className={cn(
             "flex items-start gap-3 cursor-pointer rounded-xl p-3 -m-1 border-2 transition-colors",
@@ -146,7 +181,7 @@ export function Step3Payment({ data, update, onBack, onSubmit, loading, error }:
             type="checkbox"
             checked={data.waiverAccepted}
             onChange={(e) => update({ waiverAccepted: e.target.checked })}
-            className="mt-0.5 w-4 h-4 accent-[#1B4F72]"
+            className="mt-0.5 w-5 h-5 shrink-0 accent-[#1B4F72]"
           />
           <span className="text-sm text-gray-700 font-medium">{t("waiverAccept")}</span>
         </label>
@@ -154,7 +189,7 @@ export function Step3Payment({ data, update, onBack, onSubmit, loading, error }:
 
       {/* Error */}
       {error && (
-        <div className="flex items-center gap-2 bg-red-50 border border-red-200 rounded-xl p-3 text-red-600 text-sm">
+        <div className="flex items-center gap-2 bg-red-50 border border-[#dc2626] rounded-xl p-3 text-[#b91c1c] text-sm">
           <AlertCircle className="w-4 h-4 shrink-0" />
           {error}
         </div>
