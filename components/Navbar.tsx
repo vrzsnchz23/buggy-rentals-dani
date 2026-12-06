@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname } from "next/navigation";
-import { Menu, X, Map, User } from "lucide-react";
+import { Menu, X, Map } from "lucide-react";
 
 export function Navbar() {
   const t = useTranslations("nav");
@@ -75,14 +75,6 @@ export function Navbar() {
               {other.toUpperCase()}
             </Link>
 
-            {/* Dashboard link */}
-            <Link
-              href={`/${locale}/dashboard`}
-              className="hidden sm:inline-flex items-center gap-1.5 text-[#1B4F72] hover:text-[#0e3557] font-semibold text-sm transition-colors"
-            >
-              <User className="w-4 h-4" aria-hidden="true" />
-              {t("myAccount")}
-            </Link>
 
             {/* CTA — visible at every width: this is the conversion button. */}
             <Link
@@ -126,14 +118,7 @@ export function Navbar() {
             <Map className="w-4 h-4" aria-hidden="true" />
             {t("drivingGuide")}
           </a>
-          <Link
-            href={`/${locale}/dashboard`}
-            onClick={() => setOpen(false)}
-            className="flex items-center gap-2 text-[#1B4F72] font-semibold min-h-11 py-2"
-          >
-            <User className="w-4 h-4" aria-hidden="true" />
-            {t("myAccount")}
-          </Link>
+
         </div>
       )}
     </nav>

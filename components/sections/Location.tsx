@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl";
 import { BUSINESS } from "@/lib/business";
 import Image from "next/image";
-import { MapPin, Clock, MessageCircle, Navigation } from "lucide-react";
+import { MapPin, Clock, MessageCircle, Navigation, Phone } from "lucide-react";
 import { SectionHeading } from "@/components/SectionHeading";
 import { SectionWave } from "@/components/ui/SectionWave";
 
@@ -117,6 +117,23 @@ export function Location() {
               <div className="flex-1">
                 <h3 className="font-black text-white text-base">{t("chatWhatsapp")}</h3>
                 <p className="text-white/90 text-sm">{t("replyMinutes")}</p>
+              </div>
+              <span className="text-white/80 group-hover:text-white group-hover:translate-x-1 transition-all text-xl" aria-hidden="true">→</span>
+            </a>
+
+            {/* Call. Same shape as the WhatsApp card so neither reads as the
+                afterthought; tel: is the only way someone who would rather
+                dial than type can reach Dani from the page. */}
+            <a
+              href={`tel:${BUSINESS.telephoneE164}`}
+              className="bg-white/10 hover:bg-white/15 border border-white/25 hover:border-white/50 rounded-2xl p-5 flex items-center gap-4 transition-all hover:-translate-y-1 group flex-1"
+            >
+              <div className="w-11 h-11 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+                <Phone className="w-6 h-6 text-white" aria-hidden="true" />
+              </div>
+              <div className="flex-1">
+                <h3 className="font-black text-white text-base">{t("callUs")}</h3>
+                <p className="text-white/90 text-sm">{BUSINESS.telephone}</p>
               </div>
               <span className="text-white/80 group-hover:text-white group-hover:translate-x-1 transition-all text-xl" aria-hidden="true">→</span>
             </a>

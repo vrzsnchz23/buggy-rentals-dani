@@ -92,6 +92,13 @@ export async function generateMetadata({
       description: t("homeDescription"),
       images: [`${SITE_URL}/opengraph-image`],
     },
+    // Search Console verification. Next renders this only when the variable
+    // is set, so an unverified deploy emits nothing rather than an empty tag.
+    // Verifying by DNS instead makes this unnecessary — either is fine, but
+    // until one of them is done there is no search data at all.
+    verification: process.env.NEXT_PUBLIC_GSC_VERIFICATION
+      ? { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION }
+      : undefined,
     robots: {
       index: true,
       follow: true,

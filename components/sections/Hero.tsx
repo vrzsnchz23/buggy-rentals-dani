@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { ChevronDown, Star, CalendarDays, X, ShieldCheck, Car } from "lucide-react";
 import { VEHICLES } from "@/lib/utils";
 import { DatePicker } from "@/components/ui/DatePicker";
+import { track } from "@/lib/analytics";
 // Static import so Next can generate the blur placeholder at build time —
 // the hero photo is the LCP element, and this keeps the load from flashing.
 // Swap this one line to change the hero shot. Runners-up from the same shoot,
@@ -179,7 +180,14 @@ export function Hero() {
               </button>
 
               <button
-                onClick={() => router.push(`/${locale}/book${selectedDate ? `?date=${selectedDate}` : ""}`)}
+                onClick={() => {
+                  track("hero_date_selected", {
+                    locale,
+                    has_date: !!selectedDate,
+                    rental_date: selectedDate || undefined,
+                  });
+                  router.push(`/${locale}/book${selectedDate ? `?date=${selectedDate}` : ""}`);
+                }}
                 className="bg-[#C05232] hover:bg-[#A8411F] text-white font-black text-sm px-6 min-h-12 rounded-xl transition-all hover:shadow-xl hover:shadow-[#C05232]/40 whitespace-nowrap"
               >
                 {t("cta")} →

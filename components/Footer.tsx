@@ -17,6 +17,8 @@ function InstagramIcon({ className }: { className?: string }) {
 
 export function Footer() {
   const t = useTranslations("footer");
+  // myAccount lives in the nav namespace; the link moved down here.
+  const tn = useTranslations("nav");
   const locale = useLocale();
   const whatsapp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "+529872743477";
 
@@ -50,6 +52,7 @@ export function Footer() {
               <li><Link href={`/${locale}/pricing`} className="flex items-center min-h-11 hover:text-white transition-colors">{t("pricing")}</Link></li>
               <li><a href={`/${locale}#faq`} className="flex items-center min-h-11 hover:text-white transition-colors">{t("faq")}</a></li>
               <li><Link href={`/${locale}/book`} className="flex items-center min-h-11 hover:text-white transition-colors text-[#F7B9A6] font-semibold">{t("bookNow")}</Link></li>
+              <li><Link href={`/${locale}/dashboard`} className="flex items-center min-h-11 hover:text-white transition-colors">{tn("myAccount")}</Link></li>
             </ul>
           </div>
 

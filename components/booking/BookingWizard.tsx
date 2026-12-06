@@ -9,6 +9,7 @@ import { Check, MessageCircle } from "lucide-react";
 import { cn, VEHICLES, calcCartTotal, calcCartDeposit } from "@/lib/utils";
 import type { CartItem, VehicleType } from "@/lib/utils";
 import { BUSINESS } from "@/lib/business";
+import { track } from "@/lib/analytics";
 
 /** Digits only, the form wa.me wants. */
 const WHATSAPP_NUMBER = BUSINESS.telephoneE164.replace(/\D/g, "");
@@ -146,6 +147,22 @@ export function BookingWizard({ initialDate, initialType }: { initialDate?: stri
   // Each step is a new "page" — start it at the top so the heading is visible,
   // instead of leaving the user mid-form where the previous button was.
   function goToStep(next: number) {
+    // Fire before the state change so the event describes the step the
+    // guest just finished, with what they had chosen at that moment.
+    if (next > step) {
+      const chosen = data.items.filter((i) => i.qty > 0);
+      const common = {
+        locale,
+        visit_type: data.customerType,
+        rental_date: data.rentalDate || undefined,
+        vehicles: chosen.map((i) => `${i.qty}x${i.type}`).join(",") || undefined,
+        vehicle_count: chosen.reduce((n, i) => n + i.qty, 0),
+        value: data.totalAmount,
+        currency: "USD",
+      };
+      if (step === 1) track("step1_complete", { ...common, delivery_type: data.deliveryType });
+      if (step === 2) track("step2_complete", { ...common, has_cruise_info: !!data.cruiseShip });
+    }
     setStep(next);
     if (typeof window !== "undefined") {
       window.scrollTo({ top: 0, behavior: "smooth" });

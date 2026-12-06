@@ -486,7 +486,8 @@
     "replyMinutes": "(+52) 987-274-3477 · ¡Respondemos en minutos!",
     "whatsapp": "Escríbenos por WhatsApp · (+52) 987-274-3477",
     "whatsappPrefill": "¡Hola! Me interesa rentar un buggy en Cozumel 🚗",
-    "mapTitle": "Ubicación de Buggy Rentals with Dani"
+    "mapTitle": "Ubicación de Buggy Rentals with Dani",
+    "callUs": "Llámanos"
   },
   "booking": {
     "title": "Reserva tu Vehículo",
@@ -585,7 +586,7 @@
     "items": [
       {
         "q": "¿Necesito licencia de conducir?",
-        "a": "Sí, el conductor debe tener una licencia de conducir válida. Tomaremos el número de licencia al reservar."
+        "a": "Sí — el conductor necesita una licencia de conducir vigente, de cualquier país. Puedes poner el número al reservar, pero es opcional: verificamos la licencia física al momento de recoger."
       },
       {
         "q": "¿Puedo reservar para mi escala de crucero?",
