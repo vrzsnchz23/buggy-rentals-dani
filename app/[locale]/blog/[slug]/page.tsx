@@ -9,6 +9,7 @@ import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Clock, ArrowLeft, ArrowRight } from "lucide-react";
 import { pageMetadata, SITE_URL } from "@/lib/seo";
+import { seoTitle, seoDescription, relatedTo } from "@/lib/blog/seo";
 import { breadcrumbGraph, jsonLd, BUSINESS_ID } from "@/lib/schema";
 import type { Metadata } from "next";
 import ctaPhoto from "@/public/images/guide-cta.jpg";
@@ -38,8 +39,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata({
     locale,
     path: `/blog/${slug}`,
-    title: isEs ? post.titleEs : post.title,
-    description: isEs ? post.excerptEs : post.excerpt,
+    // Article headlines are long by design, and the locale layout was adding
+    // " | Buggy with Dani" on top — the island-loop article measured 92
+    // characters and Google showed about 60 of them, so the brand was printed
+    // and the question the article answers was not. The brand is on the
+    // cover photo, the byline and the domain; it does not need the title too.
+    title: seoTitle(slug, locale, isEs ? post.titleEs : post.title),
+    absoluteTitle: true,
+    description: seoDescription(slug, locale, isEs ? post.excerptEs : post.excerpt),
     image: `${SITE_URL}${post.cover.src}`,
   });
 }
@@ -58,7 +65,9 @@ export default async function BlogPostPage({ params }: Props) {
   const category = isEs ? post.categoryEs : post.category;
   const tag = isEs ? "es-MX" : "en-US";
 
-  const related = (await getArticles()).filter((p: Article) => p.slug !== slug).slice(0, 2);
+  // Was the first two articles in the list minus this one, which meant six
+  // of the seven articles recommended the same unrelated pair.
+  const related = relatedTo<Article>(slug, await getArticles(), post.category);
 
   const articleSchema = {
     "@context": "https://schema.org",

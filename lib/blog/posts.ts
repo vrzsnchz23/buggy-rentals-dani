@@ -105,7 +105,7 @@ Don't miss the main town! Park your buggy on the malecon (boardwalk) and explore
 
 ## Ready to Explore?
 
-Book your buggy with us and we'll make sure you start your adventure from the best spot on the island. We're located at Km 4.3 on the Costera Sur highway — just minutes from the cruise ports. [Check our pricing](/en/pricing) — at $99/day for the whole buggy, split between up to 5 people, it's the best deal on the island.
+Book your buggy with us and we'll make sure you start your adventure from the best spot on the island. We're located at Km 4.3 on the Costera Sur highway, a 5-minute walk from the Puerta Maya and SSA International piers — see how [buggy rental at the cruise port](/en/cruise-excursion) works. [Check our pricing](/en/pricing) — at $99/day for the whole buggy, split between up to 5 people, it's the best deal on the island.
 
 If you're coming off a cruise ship, also read [The Ultimate Cozumel Cruise Day Guide](/en/blog/cozumel-cruise-day-guide) for a perfect hour-by-hour itinerary.
     `,
@@ -166,7 +166,7 @@ El principal sitio arqueológico maya de la isla, San Gervasio fue un centro de 
 
 ## ¿Listo para Explorar?
 
-Reserva tu buggy con nosotros y nos aseguraremos de que empieces tu aventura desde el mejor lugar de la isla. Estamos ubicados en el Km 4.3 de la Costera Sur — a minutos de los puertos de cruceros. [Ver precios](/es/pricing) — $99/día por el buggy completo, entre hasta 5 personas, es la mejor tarifa de la isla.
+Reserva tu buggy con nosotros y nos aseguraremos de que empieces tu aventura desde el mejor lugar de la isla. Estamos ubicados en el Km 4.3 de la Costera Sur, a 5 minutos a pie de los muelles Puerta Maya y SSA International — mira cómo funciona la [renta de buggy en el puerto de cruceros](/es/cruise-excursion). [Ver precios](/es/pricing) — $99/día por el buggy completo, entre hasta 5 personas, es la mejor tarifa de la isla.
 
 Si llegas en crucero, lee también [La Guía Definitiva para el Día de Crucero en Cozumel](/es/blog/cozumel-cruise-day-guide) para un itinerario perfecto hora por hora.
     `,
@@ -191,7 +191,7 @@ Most cruise ships dock in Cozumel for 6–10 hours. That's enough time to have a
 
 ## 8:00 AM — Pick Up Your Buggy
 
-As soon as you get off the ship, head straight to us at Km 4.3 on the Costera Sur (just a short taxi ride from the port). We open at 8 AM and your buggy will be ready and waiting. [Book your spot in advance](/en/book) — cruise days fill up fast.
+As soon as you get off the ship, head straight to us at Km 4.3 on the Costera Sur, a 5-minute walk from the Puerta Maya and SSA International piers. We open at 8 AM and your buggy will be ready and waiting. Everything about [buggy rental at the cruise port](/en/cruise-excursion) is on one page. [Book your spot in advance](/en/book) — cruise days fill up fast.
 
 **Why not a tour bus?** Because with a buggy, YOU decide where to go and how long to stay. No waiting for 40 other people, no rushed schedules.
 
@@ -199,7 +199,7 @@ As soon as you get off the ship, head straight to us at Km 4.3 on the Costera Su
 
 ## 8:30 AM — Head South on the Costera Sur
 
-The Costera Sur highway runs down the western coast of the island and is completely breathtaking. Ocean on your left, jungle on your right. Roll down the (non-existent) windows of your buggy and enjoy.
+The Costera Sur highway runs down the western coast of the island and is completely breathtaking. Jungle on your left, ocean on your right. Roll down the (non-existent) windows of your buggy and enjoy.
 
 ---
 
@@ -255,7 +255,7 @@ La mayoría de los cruceros atracan en Cozumel durante 6 a 10 horas. Eso es sufi
 
 ## 8:00 AM — Recoge tu Buggy
 
-En cuanto bajes del barco, dirígete directamente a nosotros en el Km 4.3 de la Costera Sur (a solo un corto trayecto en taxi desde el puerto). Abrimos a las 8 AM y tu buggy estará listo y esperándote. [Reserva con anticipación](/es/book) — los días de crucero se llenan rápido.
+En cuanto bajes del barco, dirígete directamente a nosotros en el Km 4.3 de la Costera Sur, a 5 minutos a pie de los muelles Puerta Maya y SSA International. Abrimos a las 8 AM y tu buggy estará listo y esperándote. Todo sobre la [renta de buggy en el puerto de cruceros](/es/cruise-excursion) está en una sola página. [Reserva con anticipación](/es/book) — los días de crucero se llenan rápido.
 
 **¿Por qué no un autobús turístico?** Porque con un buggy, TÚ decides adónde ir y cuánto tiempo quedarte. Sin esperar a 40 personas más, sin horarios apresurados.
 
@@ -263,7 +263,7 @@ En cuanto bajes del barco, dirígete directamente a nosotros en el Km 4.3 de la 
 
 ## 8:30 AM — Dirígete al Sur por la Costera Sur
 
-La carretera Costera Sur recorre la costa occidental de la isla y es absolutamente impresionante. El océano a tu izquierda, la selva a tu derecha. Disfruta del viaje en tu buggy.
+La carretera Costera Sur recorre la costa occidental de la isla y es absolutamente impresionante. La selva a tu izquierda, el océano a tu derecha. Disfruta del viaje en tu buggy.
 
 ---
 
@@ -364,7 +364,7 @@ New to driving in Cozumel? Our [Driving in Cozumel 101 guide](/en/driving-guide)
 
 ---
 
-Ready to show your kids the most beautiful island in Mexico? [Book your family buggy today](/en/book) — up to 5 people, one flat price of $99/day per buggy — not per person. Also check out [our cruise day guide](/en/blog/cozumel-cruise-day-guide) if you're visiting from a ship.
+Ready to show your kids the most beautiful island in Mexico? [Book your family buggy today](/en/book) — up to 5 people, one flat price of $99/day per buggy — not per person. Also check out [our cruise day guide](/en/blog/cozumel-cruise-day-guide) if you're visiting from a ship, or go straight to [buggy rental at the cruise port](/en/cruise-excursion).
     `,
     contentEs: `
 ## Cozumel es Perfecta para Familias
@@ -406,7 +406,7 @@ Incluso los niños pequeños encuentran las ruinas mayas fascinantes. El sitio e
 
 ---
 
-¿Listo para mostrarle a tus hijos la isla más hermosa de México? ¡Reserva tu buggy familiar hoy!
+¿Listo para mostrarle a tus hijos la isla más hermosa de México? ¡Reserva tu buggy familiar hoy! Si llegan en crucero, aquí está la [renta de buggy en el puerto de cruceros](/es/cruise-excursion).
     `,
   },
   {
@@ -441,7 +441,7 @@ That's really the whole case for a buggy over anything else: you decide where to
 
 ## The August–February Secret
 
-If you're visiting between August and February, the east side has another advantage: almost zero seaweed. While beaches across the Caribbean deal with seasonal sargassum during the warmer months, Cozumel's east coast tends to stay clear from late summer through winter, which means the water looks like the postcard — turquoise, clear, and completely swimmable.
+If you're visiting between August and February, the east side has another advantage: almost zero seaweed. While beaches across the Caribbean deal with seasonal sargassum during the warmer months, Cozumel's east coast tends to stay clear from late summer through winter, which means the water looks like the postcard: turquoise and clear. Enjoy it from the sand, though. The open east coast has dangerous rip currents. If you want to swim, stick to the natural rock pools at Chen Río or Punta Morena, and only when the water is calm.
 
 ---
 
@@ -467,7 +467,7 @@ Rent a buggy, point it east, and go find it yourself.
 
 ---
 
-Ready to explore the east side? [Book your buggy](/en/book) — $99/day per buggy, full tank, ready when your ship docks.
+Ready to explore the east side? [Book your buggy](/en/book) — $99/day per buggy, full tank, ready when your ship docks. Arriving on a cruise? Start with [buggy rental at the cruise port](/en/cruise-excursion).
     `,
     contentEs: `
 ## Dos Lados, Dos Islas Completamente Diferentes
@@ -490,7 +490,7 @@ Esa es realmente la razón principal para elegir un buggy sobre cualquier otra o
 
 ## El Secreto de Agosto a Febrero
 
-Si visitas entre agosto y febrero, el lado este tiene otra ventaja: casi cero sargazo. Mientras las playas del Caribe lidian con el sargazo en los meses más cálidos, la costa este de Cozumel tiende a mantenerse limpia desde finales del verano hasta el invierno, lo que significa que el agua parece la postal — turquesa, cristalina y perfecta para nadar.
+Si visitas entre agosto y febrero, el lado este tiene otra ventaja: casi cero sargazo. Mientras las playas del Caribe lidian con el sargazo en los meses más cálidos, la costa este de Cozumel tiende a mantenerse limpia desde finales del verano hasta el invierno, lo que significa que el agua parece la postal: turquesa y cristalina. Eso sí, disfrútala desde la arena. El mar abierto del lado este tiene corrientes de resaca peligrosas. Si quieres nadar, hazlo solo en las pozas naturales de Chen Río o Punta Morena, y cuando el agua esté tranquila.
 
 ---
 
@@ -516,7 +516,7 @@ Renta un buggy, apunta hacia el este, y ve a encontrarla tú mismo.
 
 ---
 
-¿Listo para explorar el lado este? [Reserva tu buggy](/es/book) — $99/día por buggy, tanque lleno, listo cuando atraque tu barco.
+¿Listo para explorar el lado este? [Reserva tu buggy](/es/book) — $99/día por buggy, tanque lleno, listo cuando atraque tu barco. ¿Llegas en crucero? Empieza por la [renta de buggy en el puerto de cruceros](/es/cruise-excursion).
     `,
   },
   {
@@ -531,8 +531,8 @@ Renta un buggy, apunta hacia el este, y ve a encontrarla tú mismo.
     readTime: 7,
     category: "Travel Guide",
     categoryEs: "Guía de Viaje",
-    content: `## Why Rent a Buggy in Cozumel?\n\nCozumel is one of the most beautiful islands in the Caribbean, and the best way to see it is in an open-air buggy. No fixed schedule, no crowded groups — total freedom.\n\n## How Much Does a Buggy Rental Cost?\n\nAt Buggy Rentals with Dani: $99 USD for a full day, per buggy — not per person. Up to 5 passengers, so it works out under $20 each. A sedan with A/C is $79/day and a Suzuki Jimny 4x4 is $119/day. Every rental includes liability insurance, a full tank, free beach club access, and WhatsApp support while you are out.\n\n## Where to Pick Up\n\nCarr. Costera Sur Km 4.3, directly across from Puerta Maya and SSA Internacional cruise terminals. Open every day 8 AM – 5 PM.\n\n## Do I Need a Driver's License?\n\nYes. Any valid driver's license from the US, Canada, or any country is accepted. Must be 18+.\n\n## What Can I Do?\n\nThe island is 48km long — perfect for a full day. Top stops: Playa Palancar, Punta Sur Eco Park, El Cedral village, Mezcalitos beach bar, Playa Bonita, San Gervasio ruins, and San Miguel town.\n\n## Tips\n\n1. Book in advance — cruise days fill up fast\n2. Start at 8 AM to beat crowds\n3. Bring reef-safe sunscreen\n4. Tell us your all-aboard time\n\n[Book your buggy now](/en/book)`,
-    contentEs: `## ¿Por Qué Rentar un Buggy en Cozumel?\n\nCozumel es una de las islas más hermosas del Caribe. Con un buggy tienes total libertad: paras donde quieras, te quedas el tiempo que desees.\n\n## ¿Cuánto Cuesta?\n\nEn Buggy Rentals with Dani: $99 USD por día completo, por buggy — no por persona. Hasta 5 pasajeros, así que sale en menos de $20 cada uno. El sedán con A/C cuesta $79/día y la Suzuki Jimny 4x4 $119/día. Toda renta incluye seguro de responsabilidad civil, tanque lleno, acceso gratuito a un club de playa y soporte por WhatsApp mientras andas en la isla.\n\n## ¿Dónde Recogerlo?\n\nCarr. Costera Sur Km 4.3, directamente frente a los terminales Puerta Maya y SSA Internacional. Abrimos todos los días de 8 AM a 5 PM.\n\n## ¿Necesito Licencia?\n\nSí. Se acepta cualquier licencia válida de EE.UU., Canadá o cualquier país. Mínimo 18 años.\n\n## ¿Qué Puedo Hacer?\n\nLa isla mide 48km — perfecta para un día completo. Mejores destinos: Playa Palancar, Punta Sur, El Cedral, Mezcalitos, Playa Bonita, Ruinas San Gervasio y el centro de San Miguel.\n\n[Reserva tu buggy ahora](/es/book)`,
+    content: `## Why Rent a Buggy in Cozumel?\n\nCozumel is one of the most beautiful islands in the Caribbean, and the best way to see it is in an open-air buggy. No fixed schedule, no crowded groups — total freedom.\n\n## How Much Does a Buggy Rental Cost?\n\nAt Buggy Rentals with Dani: $99 USD for a full day, per buggy — not per person. Up to 5 passengers, so it works out under $20 each. A sedan with A/C is $79/day and a Suzuki Jimny 4x4 is $119/day. Every rental includes liability insurance, a full tank, free beach club access, and WhatsApp support while you are out.\n\n## Where to Pick Up\n\nCarr. Costera Sur Km 4.3, directly across from Puerta Maya and SSA Internacional cruise terminals — a 5-minute walk, and there is a page just for [buggy rental at the cruise port](/en/cruise-excursion). Open every day 8 AM – 5 PM.\n\n## Do I Need a Driver's License?\n\nYes. Any valid driver's license from the US, Canada, or any country is accepted. Must be 18+.\n\n## What Can I Do?\n\nThe island is 48km long — perfect for a full day. Top stops: Playa Palancar, Punta Sur Eco Park, El Cedral village, Mezcalitos beach bar, Playa Bonita, San Gervasio ruins, and San Miguel town.\n\n## Tips\n\n1. Book in advance — cruise days fill up fast\n2. Start at 8 AM to beat crowds\n3. Bring reef-safe sunscreen\n4. Tell us your all-aboard time\n\n[Book your buggy now](/en/book)`,
+    contentEs: `## ¿Por Qué Rentar un Buggy en Cozumel?\n\nCozumel es una de las islas más hermosas del Caribe. Con un buggy tienes total libertad: paras donde quieras, te quedas el tiempo que desees.\n\n## ¿Cuánto Cuesta?\n\nEn Buggy Rentals with Dani: $99 USD por día completo, por buggy — no por persona. Hasta 5 pasajeros, así que sale en menos de $20 cada uno. El sedán con A/C cuesta $79/día y la Suzuki Jimny 4x4 $119/día. Toda renta incluye seguro de responsabilidad civil, tanque lleno, acceso gratuito a un club de playa y soporte por WhatsApp mientras andas en la isla.\n\n## ¿Dónde Recogerlo?\n\nCarr. Costera Sur Km 4.3, directamente frente a los terminales Puerta Maya y SSA Internacional — a 5 minutos a pie, y hay una página solo para la [renta de buggy en el puerto de cruceros](/es/cruise-excursion). Abrimos todos los días de 8 AM a 5 PM.\n\n## ¿Necesito Licencia?\n\nSí. Se acepta cualquier licencia válida de EE.UU., Canadá o cualquier país. Mínimo 18 años.\n\n## ¿Qué Puedo Hacer?\n\nLa isla mide 48km — perfecta para un día completo. Mejores destinos: Playa Palancar, Punta Sur, El Cedral, Mezcalitos, Playa Bonita, Ruinas San Gervasio y el centro de San Miguel.\n\n[Reserva tu buggy ahora](/es/book)`,
   },
 ];
 

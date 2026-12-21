@@ -32,7 +32,7 @@ const WHATSAPP = "529872743477";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const m = await getTranslations({ locale, namespace: "metadata" });
-  return pageMetadata({ locale, path: "/pricing", title: m("pricingTitle"), description: m("pricingDescription") });
+  return pageMetadata({ locale, path: "/pricing", title: m("pricingTitle"), absoluteTitle: true, description: m("pricingDescription") });
 }
 
 /** Icons for the comparison rows and the FAQ, in message-array order. */
@@ -122,14 +122,22 @@ export default async function PricingPage() {
                 {t("heroBadge")}
               </span>
 
-              <h1 className="font-display font-black text-white text-[2.75rem] sm:text-6xl lg:text-7xl leading-[0.98] tracking-[-0.03em] mb-5">
-                <span className="hero-in block" style={{ "--delay": "200ms" } as React.CSSProperties}>
-                  {t("heroTitleLead")}
-                </span>
-                <span className="hero-in block text-[#A8D5D5]" style={{ "--delay": "300ms" } as React.CSSProperties}>
-                  {t("heroTitleAccent")}
-                </span>
+              {/* The heading used to be "The price will surprise you" — good
+                  copy, and it told a search engine nothing about what the page
+                  is. The H1 is the phrase people type; the line that sells the
+                  page keeps its size and colour right underneath it. */}
+              <h1
+                className="hero-in font-display font-black text-white text-[2.5rem] sm:text-5xl lg:text-6xl leading-[1.02] tracking-[-0.03em] text-balance"
+                style={{ "--delay": "200ms" } as React.CSSProperties}
+              >
+                {t("heroH1")}
               </h1>
+              <p
+                className="hero-in font-display font-black text-[#A8D5D5] text-2xl sm:text-3xl lg:text-4xl leading-tight tracking-[-0.02em] mt-2.5 mb-5"
+                style={{ "--delay": "300ms" } as React.CSSProperties}
+              >
+                {t("heroSubtitle")}
+              </p>
 
               <p className="hero-in text-gray-100 text-base sm:text-lg max-w-md leading-relaxed" style={{ "--delay": "400ms" } as React.CSSProperties}>
                 {t("heroDesc")}

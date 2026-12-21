@@ -32,18 +32,30 @@ export function pageMetadata({
   locale,
   path = "",
   title,
+  absoluteTitle = false,
   description,
   image = `${SITE_URL}/opengraph-image`,
 }: {
   locale: string;
   path?: string;
   title: string;
+  /**
+   * Set when `title` already ends in its own " | …" suffix.
+   *
+   * The locale layout appends " | Buggy with Dani" to every title. A page
+   * whose title carries a suffix of its own would otherwise ship both, and
+   * Google cuts the result off around 60 characters — so the brand would be
+   * printed twice and the second half of the title lost. `absolute` opts the
+   * page out of the template; OpenGraph and Twitter keep the plain string,
+   * which is what `title` is either way.
+   */
+  absoluteTitle?: boolean;
   description: string;
   image?: string;
 }): Metadata {
   const url = `${SITE_URL}/${locale}${path}`;
   return {
-    title,
+    title: absoluteTitle ? { absolute: title } : title,
     description,
     alternates: alternatesFor(locale, path),
     openGraph: {

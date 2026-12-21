@@ -17,6 +17,7 @@ function InstagramIcon({ className }: { className?: string }) {
 
 export function Footer() {
   const t = useTranslations("footer");
+  const tn = useTranslations("nav");
   const locale = useLocale();
   const whatsapp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "+529872743477";
 
@@ -44,6 +45,7 @@ export function Footer() {
           <div>
             <h2 className="font-bold mb-4 text-[#A8D5D5] text-sm uppercase tracking-wide">{t("links")}</h2>
             <ul className="space-y-1 text-sm text-[#CBD5E1]">
+              <li><Link href={`/${locale}/cruise-excursion`} className="flex items-center min-h-11 hover:text-white transition-colors">{tn("cruise")}</Link></li>
               <li><a href={`/${locale}#fleet`} className="flex items-center min-h-11 hover:text-white transition-colors">{t("ourFleet")}</a></li>
               <li><a href={`/${locale}#how-it-works`} className="flex items-center min-h-11 hover:text-white transition-colors">{t("howItWorks")}</a></li>
               {/* Was /#pricing — that anchor lives on the Pricing page, not the home page. */}

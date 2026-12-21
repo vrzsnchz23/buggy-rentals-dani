@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { VEHICLES } from "@/lib/utils";
+import { GOOGLE_RATING } from "@/lib/business";
 
 export const alt = `Buggy Rentals with Dani — Cozumel · $${VEHICLES.buggy.price}/day per buggy, insurance included`;
 export const size = { width: 1200, height: 630 };
@@ -43,7 +44,7 @@ export default function Image() {
             COZUMEL, MEXICO
           </div>
           <div style={{ display: "flex", color: "#A8D5D5", fontSize: 26, fontWeight: 600 }}>
-            5.0 / 5 on Google
+            {GOOGLE_RATING.value.toFixed(1)} / 5 on Google
           </div>
         </div>
 

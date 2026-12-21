@@ -1,3 +1,5 @@
+import { GOOGLE_RATING } from "@/lib/business";
+
 export type Review = {
   author_name: string;
   author_photo: string | null;
@@ -107,13 +109,14 @@ const FALLBACK_REVIEWS: Review[] = [
 
 const FALLBACK: ReviewsPayload = {
   reviews: FALLBACK_REVIEWS,
-  rating: 5,
-  /* The real count on Google, not the length of the list above — the homepage
-     publishes this as schema.org aggregateRating.reviewCount, and falling back
-     to the array length reported four when there were ten. It will drift as
-     reviews come in; setting GOOGLE_MAPS_API_KEY and GOOGLE_PLACE_ID makes the
-     whole payload live and this line irrelevant. */
-  total: 10,
+  /* Both figures come from lib/business.ts, which is also what the hero badge
+     and the Open Graph card read. They used to be typed here and in two
+     components, and all three had drifted to a flattering 5.0 from ten.
+     Setting GOOGLE_MAPS_API_KEY and GOOGLE_PLACE_ID makes the whole payload
+     live and these the fallback only. Never the array length: that reported
+     four when there were ten. */
+  rating: GOOGLE_RATING.value,
+  total: GOOGLE_RATING.count,
   source: "fallback",
 };
 

@@ -15,6 +15,9 @@ export function Navbar() {
   const otherLocalePath = pathname.replace(`/${locale}`, `/${other}`);
 
   const links = [
+    // First: cruise passengers are most of the traffic, and the page that
+    // speaks to them had no entry point in the menu at all.
+    { href: `/${locale}/cruise-excursion`, label: t("cruise") },
     { href: `/${locale}#fleet`, label: t("fleet") },
     { href: `/${locale}#how-it-works`, label: t("howItWorks") },
     { href: `/${locale}/pricing`, label: t("pricing") },
@@ -44,7 +47,7 @@ export function Navbar() {
           </Link>
 
           {/* Desktop Nav */}
-          <div className="hidden md:flex items-center gap-6">
+          <div className="hidden lg:flex items-center gap-6">
             {links.map((l) => (
               <a
                 key={l.href}
@@ -94,7 +97,7 @@ export function Navbar() {
 
             {/* Mobile menu */}
             <button
-              className="md:hidden w-11 h-11 flex items-center justify-center text-gray-700 rounded-full hover:bg-gray-100 transition-colors"
+              className="lg:hidden w-11 h-11 flex items-center justify-center text-gray-700 rounded-full hover:bg-gray-100 transition-colors"
               onClick={() => setOpen(!open)}
               aria-label={t("toggleMenu")}
               aria-expanded={open}
@@ -107,7 +110,7 @@ export function Navbar() {
 
       {/* Mobile menu */}
       {open && (
-        <div className="md:hidden bg-white border-t border-gray-100 px-4 py-3 space-y-1">
+        <div className="lg:hidden bg-white border-t border-gray-100 px-4 py-3 space-y-1">
           {links.map((l) => (
             <a
               key={l.href}

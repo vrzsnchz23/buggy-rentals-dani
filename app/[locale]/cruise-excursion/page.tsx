@@ -17,9 +17,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return pageMetadata({
     locale,
     path: "/cruise-excursion",
+    // The phrase people actually type is "cozumel cruise port", not
+    // "cruise excursion" — and the 5-minute walk is the one fact that
+    // separates us from every operator who has to bus you somewhere.
     title: isEs
-      ? "Excursión de Crucero en Cozumel en Buggy"
-      : "Cozumel Cruise Excursion by Buggy",
+      ? "Renta de Buggy en el Puerto de Cruceros de Cozumel | $99/día"
+      : "Buggy Rental at Cozumel Cruise Port | $99/Day, 5-Min Walk",
+    absoluteTitle: true,
     description: isEs
       ? "Salta la excursión del barco. Renta un buggy en Cozumel por $99/día por vehículo — menos de $20 por persona. A 5 minutos caminando de Puerta Maya y SSA. Seguro incluido."
       : "Skip the ship excursion. Rent a buggy in Cozumel for $99/day per buggy — less than $20/person. 5-min walk from Puerta Maya & SSA ports. Insurance included.",
@@ -52,7 +56,7 @@ const faqSchema = {
       "name": "How far is the walk from Puerta Maya to your location?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "We're located at Km 4.3 on the Costera Sur highway, right at the Pemex gas station — approximately a 5-minute walk from the Puerta Maya and SSA piers. If you're at the International Pier, it's a short taxi ride."
+        "text": "We're at Km 4.3 on the Costera Sur, at the Pemex gas station, about a 5-minute walk from the Puerta Maya and SSA International piers. If your ship docks at Punta Langosta, we meet you next to the lighthouse, beside Starbucks."
       }
     },
     {
@@ -68,7 +72,7 @@ const faqSchema = {
       "name": "Can I drive around the whole island in one day?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes! The full loop around Cozumel takes about 2–3 hours of driving time. With stops at beaches, beach clubs, and ruins, plan for a full 6–8 hours. Most cruise stops give you a full day on the island, which is plenty."
+        "text": "Yes. The paved loop takes about 1 hour 15 minutes to 1 hour 30 minutes without stops. With a beach, lunch and photo stops, plan 4 to 6 hours."
       }
     }
   ]
@@ -96,7 +100,7 @@ export default async function CruiseExcursionPage() {
         "Tanque lleno — se devuelve lleno",
         "Hasta 5 personas por buggy",
         "Soporte por WhatsApp con Dani",
-        "Acceso gratuito a club de playa",
+        "Entrada gratis a San Francisco Beach Club (consumo mínimo de hasta $20 USD por persona)",
         "Sin cargos ocultos — nunca",
         "Tip: sabemos exactamente cuándo sale tu barco",
       ]
@@ -104,7 +108,7 @@ export default async function CruiseExcursionPage() {
         "Liability insurance included",
         "Full tank on pickup — return full",
         "Up to 5 people per buggy",
-        "Free beach club access",
+        "Free entry to San Francisco Beach Club (food and drink minimum of up to $20 USD per person)",
         "WhatsApp support with Dani",
         "No hidden fees — ever",
         "We know your all-aboard time and will keep you on track",
@@ -122,7 +126,7 @@ export default async function CruiseExcursionPage() {
         },
         {
           q: "¿Qué tan lejos están de Puerta Maya?",
-          a: "Estamos en el Km 4.3 de la Costera Sur, justo en la gasolinera Pemex — aproximadamente 5 minutos caminando desde los muelles Puerta Maya y SSA. Desde el muelle internacional, un taxi corto.",
+          a: "Estamos en el Km 4.3 de la Costera Sur, en la gasolinera Pemex, a unos 5 minutos a pie de los muelles Puerta Maya y SSA International. Si tu barco llega a Punta Langosta, nos vemos junto al faro, a un lado de Starbucks.",
         },
         {
           q: "¿A qué hora debo regresar el buggy?",
@@ -130,7 +134,7 @@ export default async function CruiseExcursionPage() {
         },
         {
           q: "¿Puedo dar la vuelta completa a la isla en un día?",
-          a: "¡Sí! El recorrido completo por la isla toma unas 2–3 horas de conducción. Con paradas en playas, beach clubs y ruinas, planea 6–8 horas. La mayoría de los cruceros atracan 8–10 horas — perfecto.",
+          a: "Sí. La vuelta pavimentada toma de 1 hora 15 minutos a 1 hora 30 minutos sin paradas. Con playa, comida y fotos, planea de 4 a 6 horas.",
         },
       ]
     : [
@@ -144,7 +148,7 @@ export default async function CruiseExcursionPage() {
         },
         {
           q: "How far is the walk from Puerta Maya?",
-          a: "We're at Km 4.3 on the Costera Sur highway, right at the Pemex gas station — about a 5-minute walk from the Puerta Maya and SSA piers. From the International Pier, it's a short taxi ride.",
+          a: "We're at Km 4.3 on the Costera Sur, at the Pemex gas station, about a 5-minute walk from the Puerta Maya and SSA International piers. If your ship docks at Punta Langosta, we meet you next to the lighthouse, beside Starbucks.",
         },
         {
           q: "What time should I return the buggy?",
@@ -152,7 +156,7 @@ export default async function CruiseExcursionPage() {
         },
         {
           q: "Can I drive around the whole island in one day?",
-          a: "Yes! The full loop around Cozumel takes about 2–3 hours of driving time. With stops at beaches, clubs, and ruins, plan for 6–8 hours. Most cruise stops give you a full day on the island — plenty.",
+          a: "Yes. The paved loop takes about 1 hour 15 minutes to 1 hour 30 minutes without stops. With a beach, lunch and photo stops, plan 4 to 6 hours.",
         },
       ];
 
@@ -181,8 +185,8 @@ export default async function CruiseExcursionPage() {
 
             <h1 className="text-4xl sm:text-6xl font-black text-white leading-tight mb-4">
               {isEs
-                ? <>Renta un buggy <span className="text-[#7FB5B5]">desde el puerto</span></>
-                : <>Rent a Buggy <span className="text-[#7FB5B5]">From the Port</span></>}
+                ? <>Renta de buggy <span className="text-[#9ED0D0]">frente al puerto de cruceros de Cozumel</span></>
+                : <>Buggy Rental <span className="text-[#9ED0D0]">Across from the Cozumel Cruise Port</span></>}
             </h1>
 
             <p className="text-white/70 text-lg max-w-2xl mx-auto mb-8 leading-relaxed">

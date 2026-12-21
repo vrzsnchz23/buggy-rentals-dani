@@ -6,6 +6,7 @@
     "pricing": "Precios",
     "blog": "Blog",
     "drivingGuide": "Guía de Manejo",
+    "cruise": "Cruceristas",
     "myAccount": "Mi Cuenta",
     "book": "Reservar",
     "contact": "Contacto",
@@ -44,7 +45,7 @@
     "descAfter": ". Reserva ahora y te esperamos listos cuando atraque tu barco — sin filas, sin complicaciones.",
     "portPickup": "A unos pasos del muelle",
     "readyInMinutes": "Listo en minutos",
-    "learnMore": "Saber más",
+    "learnMore": "Renta de buggy para cruceristas",
     "cta": "Reservar para mi crucero"
   },
   "whyUs": {
@@ -166,11 +167,11 @@
     "jimny": {
       "name": "Suzuki Jimny 4x4",
       "alt": "Un Suzuki Jimny beige en un camino de selva en Cozumel, con la vegetación cerrándose arriba",
-      "tagline": "Para donde el camino deja de serlo.",
+      "tagline": "Compacto, techado y listo para toda la vuelta.",
       "badge": "4x4 · Techo duro",
       "photo1": "El Jimny estacionado en un camino de selva en Cozumel, visto de costado",
       "differences": [
-        "Tracción en las cuatro ruedas para los caminos de selva",
+        "Estilo 4x4 compacto, solo para caminos pavimentados",
         "Techo duro y A/C, como un auto"
       ]
     },
@@ -331,8 +332,6 @@
   },
   "pricing": {
     "heroBadge": "Precios honestos",
-    "heroTitleLead": "El precio te va a",
-    "heroTitleAccent": "sorprender",
     "heroDesc": "La mayoría lo divide entre su grupo y descubre que cuesta menos que la comida.",
     "statBuggy": "buggy / día",
     "statPerPerson": "por persona (÷5)",
@@ -356,7 +355,7 @@
       "Seguro de responsabilidad civil incluido",
       "Hasta 5 personas por buggy",
       "Tanque lleno al recibirlo · devuélvelo lleno",
-      "Acceso gratuito a club de playa",
+      "Entrada gratis a San Francisco Beach Club (consumo mínimo de hasta $20 USD por persona)",
       "Soporte por WhatsApp con Dani",
       "Entrega en hotel disponible",
       "Sin cargos ocultos — nunca"
@@ -366,7 +365,7 @@
       "Seguro de responsabilidad civil incluido",
       "Hasta 5 personas por auto",
       "Tanque lleno al recibirlo · devuélvelo lleno",
-      "Acceso gratuito a club de playa",
+      "Entrada gratis a San Francisco Beach Club (consumo mínimo de hasta $20 USD por persona)",
       "Soporte por WhatsApp con Dani",
       "Entrega en hotel disponible"
     ],
@@ -426,7 +425,7 @@
     "comparePerks": [
       "Todo el día, sin itinerario fijo",
       "Tanque lleno al recibirlo · devuélvelo lleno",
-      "Acceso gratuito a club de playa",
+      "Entrada gratis a San Francisco Beach Club (consumo mínimo de hasta $20 USD por persona)",
       "Seguro y WhatsApp con Dani"
     ],
     "faqBadge": "Respuestas claras",
@@ -461,11 +460,13 @@
     "ctaChips": [
       "Seguro incluido",
       "Tanque lleno al recibirlo",
-      "Acceso gratuito a club de playa",
+      "Club de playa gratis · consumo mínimo de hasta $20",
       "WhatsApp con Dani",
       "Paga el resto al recoger"
     ],
-    "ctaAlt": "Agua turquesa y poco profunda en una playa de Cozumel"
+    "ctaAlt": "Agua turquesa y poco profunda en una playa de Cozumel",
+    "heroH1": "Precios de renta de buggy en Cozumel",
+    "heroSubtitle": "El precio te va a sorprender"
   },
   "location": {
     "badge": "Encuéntranos",
@@ -581,7 +582,7 @@
     "readyDesc": "Reserva tu buggy en menos de 3 minutos. Solo $99/día.",
     "readyCta": "Reservar Ahora",
     "funFactLabel": "Dato curioso:",
-    "funFact": "¡Puedes dar la vuelta completa a la isla de Cozumel en unas 2 horas en buggy!",
+    "funFact": "la vuelta pavimentada a Cozumel toma de 1 hora 15 minutos a 1 hora 30 minutos sin paradas. Planea de 4 a 6 horas para disfrutarla.",
     "items": [
       {
         "q": "¿Necesito licencia de conducir?",
@@ -602,6 +603,10 @@
       {
         "q": "¿Está incluido el seguro?",
         "a": "Sí — el seguro de responsabilidad civil está incluido en el precio de $99/día. Cubre los daños que causes a terceros, no los daños al vehículo rentado. Si quieres cubrir también el vehículo, la cobertura de colisión opcional está disponible al recogerlo y cubre el 90% del valor del vehículo."
+      },
+      {
+        "q": "¿El club de playa es gratis de verdad?",
+        "a": "La entrada a San Francisco Beach Club es gratis con tu renta. El club pide un consumo mínimo de hasta $20 USD por persona, que usas en lo que pidas ahí."
       },
       {
         "q": "¿Pueden entregar en mi hotel?",
@@ -634,7 +639,7 @@
     "homeDescription": "Renta un buggy en Cozumel por $99/día — menos de $20 por persona. Frente a las terminales de cruceros Puerta Maya y SSA. Seguro incluido. Reserva en 3 minutos.",
     "bookTitle": "Reserva tu Buggy en Cozumel",
     "bookDescription": "Reserva tu buggy descapotable o sedán en Cozumel en menos de 3 minutos. Solo $25 de depósito, cancelación gratis 48h antes.",
-    "pricingTitle": "Precios — $99/día Todo Incluido",
+    "pricingTitle": "Precios de Renta de Buggy en Cozumel | Desde $79/día",
     "pricingDescription": "Precios transparentes de renta de buggies en Cozumel. $99/día por buggy, $79/día sedán con A/C. Seguro incluido, sin costos ocultos.",
     "termsTitle": "Términos y Condiciones",
     "termsDescription": "Términos de renta, política de depósito y cancelación de Buggy Rentals with Dani en Cozumel.",
@@ -830,7 +835,7 @@
       "sanFranName": "Playa San Francisco",
       "sanFranBadge": "Entrada gratis",
       "sanFranPrice": "$0",
-      "sanFranUnit": "entrada · $20 de consumo mínimo",
+      "sanFranUnit": "entrada · consumo mínimo de hasta $20",
       "sanFranPerks": [
         "Acceso completo a la alberca",
         "Bar en la alberca",

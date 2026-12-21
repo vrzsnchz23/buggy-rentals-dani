@@ -97,7 +97,9 @@ export function businessGraph(locale: string) {
         amenityFeature: [
           { "@type": "LocationFeatureSpecification", name: isEs ? "Seguro de responsabilidad incluido" : "Liability insurance included", value: true },
           { "@type": "LocationFeatureSpecification", name: isEs ? "Tanque lleno" : "Full tank of gas", value: true },
-          { "@type": "LocationFeatureSpecification", name: isEs ? "Acceso gratuito a club de playa" : "Free beach club access", value: true },
+          { "@type": "LocationFeatureSpecification", name: isEs
+              ? "Entrada gratis a San Francisco Beach Club (consumo mínimo de hasta $20 USD por persona)"
+              : "Free entry to San Francisco Beach Club (food and drink minimum of up to $20 USD per person)", value: true },
           { "@type": "LocationFeatureSpecification", name: isEs ? "Entrega a hoteles" : "Hotel delivery", value: true },
           { "@type": "LocationFeatureSpecification", name: isEs ? "Soporte por WhatsApp" : "WhatsApp support", value: true },
         ],

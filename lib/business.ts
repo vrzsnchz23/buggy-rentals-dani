@@ -67,6 +67,56 @@ export const BUSINESS = {
 } as const;
 
 /**
+ * The Google rating, as it is shown anywhere the site quotes it without
+ * calling the Places API.
+ *
+ * Three surfaces printed this by hand and all three said 5.0 with ten
+ * reviews: the hero badge, the reviews carousel and the Open Graph image. The
+ * real profile is 4.9 from 16, so the site was advertising a rounder number
+ * than the one a visitor finds when they tap through — the single worst place
+ * to be optimistic, because it is checkable in one click.
+ *
+ * Setting GOOGLE_MAPS_API_KEY and GOOGLE_PLACE_ID makes lib/reviews.ts read the
+ * live figures and these become the fallback only.
+ *
+ * TODO(dani): re-check after each batch of new reviews.
+ */
+export const GOOGLE_RATING = {
+  /** Checked on the profile, 20 Dec 2026. */
+  value: 4.9,
+  count: 16,
+} as const;
+
+/** Paid extras, per rental. Not part of the booking engine's own pricing. */
+export const EXTRAS = {
+  /**
+   * Child/booster seat, per rental.
+   *
+   * TODO(dani): the island-loop article still says $10. That article lives in
+   * the BlogPost table, not in this repository, so it has to be corrected in
+   * /admin/blog — see the note in the pull request.
+   */
+  childSeatUsd: 15,
+} as const;
+
+/**
+ * The beach club the rental includes, and the part that is not free.
+ *
+ * Entry genuinely is free; the club asks for a food-and-drink minimum, which
+ * the site did not mention anywhere. "Free beach club access" on its own is
+ * the kind of half-truth a guest discovers at the counter, so every list that
+ * makes the promise now states the number with it.
+ *
+ * The minimum has been $15 and goes back to $20 in high season. Published as
+ * "up to $20", which is true at either figure and does not need editing when
+ * it moves.
+ */
+export const BEACH_CLUB = {
+  name: "San Francisco Beach Club",
+  maxMinimumSpendUsd: 20,
+} as const;
+
+/**
  * Profiles that are the *same* business. This is what tells Google and the
  * assistants that the Instagram account, the Maps listing and this site are one
  * entity. Only confirmed, live URLs belong here — a 404 in `sameAs` is worse
@@ -265,8 +315,8 @@ export const PIERS = {
   "punta-langosta": {
     name: "Punta Langosta",
     arrival: {
-      en: "We meet you at the port exit — Punta Langosta is downtown, further from the office.",
-      es: "Te esperamos a la salida del puerto — Punta Langosta está en el centro, lejos de la oficina.",
+      en: "We meet you next to the lighthouse, beside Starbucks — Punta Langosta is downtown, further from the office.",
+      es: "Nos vemos junto al faro, a un lado de Starbucks — Punta Langosta está en el centro, lejos de la oficina.",
     },
   },
   "ferry-pier": {

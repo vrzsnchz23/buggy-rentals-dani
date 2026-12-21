@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { ChevronDown, Star, CalendarDays, X, ShieldCheck, Car } from "lucide-react";
 import { VEHICLES } from "@/lib/utils";
+import { GOOGLE_RATING } from "@/lib/business";
 import { DatePicker } from "@/components/ui/DatePicker";
 // Static import so Next can generate the blur placeholder at build time —
 // the hero photo is the LCP element, and this keeps the load from flashing.
@@ -205,7 +206,9 @@ export function Hero() {
                   <Star key={i} className="w-4 h-4 text-yellow-400 fill-yellow-400" />
                 ))}
               </div>
-              <span className="text-white font-black text-base leading-none">5.0</span>
+              {/* The real profile figure. This badge said 5.0 while the Google
+                  page it links to said 4.9 — a number a visitor checks in one tap. */}
+              <span className="text-white font-black text-base leading-none">{GOOGLE_RATING.value.toFixed(1)}</span>
               <span className="text-white/80 text-xs">{t("googleReviews")}</span>
             </div>
 
