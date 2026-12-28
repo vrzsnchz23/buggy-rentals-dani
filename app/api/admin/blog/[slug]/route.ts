@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { auth } from "@/lib/auth";
+import { adminSession } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { coverExists, isSeedSlug, seedArticle, toStoredDate } from "@/lib/blog/store";
 import { parseArticle } from "@/lib/blog/validate";
@@ -16,7 +16,7 @@ import { dbMessage } from "../route";
  * published URL and every link pointing at it.
  */
 export async function PUT(req: NextRequest, { params }: { params: Promise<{ slug: string }> }) {
-  const session = await auth();
+  const session = await adminSession();
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const { slug } = await params;
@@ -51,7 +51,7 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ slug
  * leaves it recoverable — the editor can publish it again.
  */
 export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ slug: string }> }) {
-  const session = await auth();
+  const session = await adminSession();
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const { slug } = await params;

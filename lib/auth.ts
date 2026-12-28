@@ -97,3 +97,16 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
   },
   secret: process.env.NEXTAUTH_SECRET,
 });
+
+/**
+ * The session, only if it belongs to an admin.
+ *
+ * Every admin API route checked `if (!session)`, but guests sign in through
+ * the same auth to see their dashboard. Any signed-in guest could therefore
+ * edit or cancel bookings and read every message. The pages were protected by
+ * proxy.ts; the API, which that matcher excludes, was not.
+ */
+export async function adminSession() {
+  const session = await auth();
+  return (session?.user as { isAdmin?: boolean } | undefined)?.isAdmin ? session : null;
+}

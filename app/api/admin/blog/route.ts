@@ -1,12 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
-import { auth } from "@/lib/auth";
+import { adminSession } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { coverExists, getAllArticles, slugExists, toStoredDate } from "@/lib/blog/store";
 import { parseArticle } from "@/lib/blog/validate";
 import { revalidateBlog } from "@/lib/blog/revalidate";
 
 export async function GET() {
-  const session = await auth();
+  const session = await adminSession();
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const articles = await getAllArticles();
@@ -16,7 +16,7 @@ export async function GET() {
 
 /** A new article. */
 export async function POST(req: NextRequest) {
-  const session = await auth();
+  const session = await adminSession();
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const parsed = parseArticle(await req.json());

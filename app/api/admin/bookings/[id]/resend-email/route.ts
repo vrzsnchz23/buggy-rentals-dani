@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getResend } from "@/lib/resend";
 import { BUSINESS } from "@/lib/business";
 import { db } from "@/lib/db";
-import { auth } from "@/lib/auth";
+import { adminSession } from "@/lib/auth";
 import { formatCurrency, formatDate, VEHICLES, parseItems, type CartItem } from "@/lib/utils";
 
 
@@ -10,7 +10,7 @@ export async function POST(
   _req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const session = await auth();
+  const session = await adminSession();
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const { id } = await params;
