@@ -7,6 +7,8 @@ import { balanceOf, cashAllowed, cozumelToday, depositFor, isAbandoned, isDateKe
 import { matchShip, parseSchedule, type ShipCall } from "@/lib/ship-schedule";
 import { pointOf } from "@/lib/points";
 import { waDigits } from "@/lib/whatsapp";
+import { settleCheckout, statusForCheckout, type CheckoutStore } from "@/lib/payments";
+import type { ConfirmationBooking } from "@/lib/emails/confirmation";
 
 test("an unplanned day is one shared fleet", () => {
   const { free, total } = freeOnDay({ stock: 10, outOfService: 0, allocated: {}, booked: { ssa: 3, unsure: 1 } });
@@ -148,4 +150,72 @@ test("WhatsApp numbers", () => {
   assert.equal(waDigits("+1 (555) 010-2030", "en"), "15550102030");
   assert.equal(waDigits("555 010 2030", "en"), "15550102030");
   assert.equal(waDigits("9871234567", "es"), "529871234567");
+});
+
+/**
+ * Stripe sends the same event more than once. The fake store below behaves like
+ * the real conditional UPDATE: it moves the row only while it is still
+ * "unpaid", which is what keeps a repeat delivery from undoing a balance Dani
+ * already collected.
+ */
+function fakeStore(paymentMethod: string, paymentStatus = "unpaid") {
+  const row = { paymentMethod, paymentStatus };
+  let loads = 0;
+  const store: CheckoutStore = {
+    paymentMethodOf: async () => row.paymentMethod,
+    claimUnpaid: async (_id, next) => {
+      if (row.paymentStatus !== "unpaid") return 0;
+      row.paymentStatus = next;
+      return 1;
+    },
+    load: async () => {
+      loads++;
+      return { id: "bk_1", paymentStatus: row.paymentStatus } as unknown as ConfirmationBooking;
+    },
+  };
+  return { store, row, emails: () => loads };
+}
+
+test("a repeated Stripe event does not undo a balance already collected", async () => {
+  const { store, row, emails } = fakeStore("online_deposit");
+
+  const first = await settleCheckout("bk_1", store);
+  assert.equal(first.settled, true);
+  assert.equal(row.paymentStatus, "deposit_paid");
+
+  // Dani collects the rest in the office and marks it paid in the panel.
+  row.paymentStatus = "paid";
+
+  const again = await settleCheckout("bk_1", store);
+  assert.equal(again.settled, false);
+  assert.equal(again.reason, "already-settled");
+  assert.equal(row.paymentStatus, "paid");
+  assert.equal(emails(), 1);
+});
+
+test("two deliveries of the same event send one email", async () => {
+  const { store, emails } = fakeStore("online_deposit");
+  const [a, b] = [await settleCheckout("bk_1", store), await settleCheckout("bk_1", store)];
+  assert.equal(a.settled, true);
+  assert.equal(b.settled, false);
+  assert.equal(emails(), 1);
+});
+
+test("paying in full online skips the deposit state", async () => {
+  const { store, row } = fakeStore("online_full");
+  const result = await settleCheckout("bk_1", store);
+  assert.equal(result.paymentStatus, "paid");
+  assert.equal(row.paymentStatus, "paid");
+  assert.equal(statusForCheckout("cash"), "paid");
+  assert.equal(statusForCheckout("online_deposit"), "deposit_paid");
+});
+
+test("an event for a booking that no longer exists is not an error", async () => {
+  const store: CheckoutStore = {
+    paymentMethodOf: async () => null,
+    claimUnpaid: async () => assert.fail("must not write"),
+    load: async () => assert.fail("must not mail"),
+  };
+  const result = await settleCheckout("bk_gone", store);
+  assert.equal(result.reason, "unknown-booking");
 });
