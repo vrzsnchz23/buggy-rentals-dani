@@ -122,40 +122,27 @@ export function Step2GuestInfo({ data, update, onBack, onNext }: Props) {
         </div>
       </div>
 
-      {/* Cruise info — only for cruise customers */}
-      {data.customerType === "cruise" && <div className="border-t border-gray-100 pt-5">
-        <p className="form-label mb-4">{t("cruiseInfo")}</p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label className="form-label text-[#5A616B] font-medium" htmlFor={fid("cruise-line")}>{t("cruiseName")}</label>
-            <input
-              id={fid("cruise-line")}
-              type="text"
-              className="form-input"
-              placeholder={es ? "ej. Royal Caribbean" : "e.g. Royal Caribbean"}
-              value={data.cruiseName || ""}
-              onChange={(e) => update({ cruiseName: e.target.value })}
-            />
-          </div>
-          <div>
-            <label className="form-label text-[#5A616B] font-medium" htmlFor={fid("ship")}>{t("cruiseShip")}</label>
-            <input
-              id={fid("ship")}
-              type="text"
-              className="form-input"
-              placeholder={es ? "ej. Symphony of the Seas" : "e.g. Symphony of the Seas"}
-              value={data.cruiseShip || ""}
-              onChange={(e) => update({ cruiseShip: e.target.value })}
-            />
-          </div>
-          <div className="sm:col-span-2">
+      {/* When. The ship was already chosen, and with the port schedule its
+          hour is known too, so a cruise guest usually has nothing to do here. */}
+      {data.arrivalFromSchedule && data.cruiseArrival ? (
+        <p className="rounded-xl bg-[#1B4F72]/5 px-4 py-3 text-sm text-[#44505E]">
+          {es ? "Tu barco llega a las " : "Your ship docks at "}
+          <strong className="text-[#1B4F72]">{data.cruiseArrival}</strong>
+          {es ? ", según el calendario oficial del puerto." : ", according to the official port schedule."}
+        </p>
+      ) : (
+        <div className="border-t border-gray-100 pt-5">
             {/* A group of buttons, not a field, so this is a group label and
                 not a <label>: a <label> with no control to point at is read
                 out as a stray line of text. */}
             <p className="form-label text-[#5A616B] font-medium" id={fid("arrival")}>
-              {t("cruiseArrival")}
+              {data.customerType === "cruise"
+                ? t("cruiseArrival")
+                : data.customerType === "ferry"
+                ? es ? "¿A qué hora llegas en el ferry?" : "What time does your ferry arrive?"
+                : es ? "¿A qué hora lo quieres el primer día?" : "What time would you like it on the first day?"}
             </p>
-            <p className="text-xs text-[#5A616B] mb-2">{es ? "Hora aproximada en que tu barco llega al puerto" : "Approximate time your ship docks at port"}</p>
+            <p className="text-xs text-[#5A616B] mb-2">{es ? "Aproximada. Si aún no la sabes, sigue adelante." : "Roughly. If you don't know yet, just carry on."}</p>
             <div className="grid grid-cols-4 gap-2" role="group" aria-labelledby={fid("arrival")}>
               {[
                 "7:30 AM",
@@ -183,9 +170,8 @@ export function Step2GuestInfo({ data, update, onBack, onNext }: Props) {
                 ✓ {es ? "Elegido" : "Selected"}: {data.cruiseArrival}
               </p>
             )}
-          </div>
         </div>
-      </div>}
+      )}
 
       {/* Notes */}
       <div>

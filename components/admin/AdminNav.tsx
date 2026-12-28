@@ -16,6 +16,7 @@ import {
   Ticket,
   PlayCircle,
   Newspaper,
+  Sun,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
@@ -25,14 +26,15 @@ interface Props {
 }
 
 const LINKS = [
-  { slug: "dashboard", icon: LayoutDashboard, label: "Dashboard" },
-  { slug: "bookings", icon: List, label: "Bookings" },
-  { slug: "calendar", icon: CalendarDays, label: "Calendar" },
-  { slug: "fleet", icon: Car, label: "Fleet" },
-  { slug: "messages", icon: MessageCircle, label: "Messages" },
-  { slug: "coupons", icon: Ticket, label: "Partner perks" },
-  { slug: "resources", icon: PlayCircle, label: "Resources" },
-  { slug: "blog", icon: Newspaper, label: "Blog" },
+  { slug: "today", icon: Sun, label: "Today", labelEs: "Hoy" },
+  { slug: "fleet", icon: Car, label: "Fleet", labelEs: "Flota" },
+  { slug: "bookings", icon: List, label: "Bookings", labelEs: "Reservas" },
+  { slug: "calendar", icon: CalendarDays, label: "Calendar", labelEs: "Calendario" },
+  { slug: "dashboard", icon: LayoutDashboard, label: "Dashboard", labelEs: "Resumen" },
+  { slug: "messages", icon: MessageCircle, label: "Messages", labelEs: "Mensajes" },
+  { slug: "coupons", icon: Ticket, label: "Partner perks", labelEs: "Beneficios" },
+  { slug: "resources", icon: PlayCircle, label: "Resources", labelEs: "Recursos" },
+  { slug: "blog", icon: Newspaper, label: "Blog", labelEs: "Blog" },
 ] as const;
 
 /**
@@ -72,7 +74,7 @@ function NavContent({
           className="w-[9.375rem] h-auto"
           priority
         />
-        <p className="text-[0.7rem] font-bold uppercase tracking-[0.16em] text-[#94A3B8] mt-2.5">Admin panel</p>
+        <p className="text-[0.7rem] font-bold uppercase tracking-[0.16em] text-[#94A3B8] mt-2.5">{locale === "es" ? "Panel" : "Admin panel"}</p>
       </div>
 
       <div className="mx-5 h-px bg-white/10 mb-3" />
@@ -94,7 +96,7 @@ function NavContent({
               )}
             >
               <Icon className={cn("w-4 h-4 shrink-0", active && "text-[#FBC7B7]")} aria-hidden="true" />
-              {link.label}
+              {locale === "es" ? link.labelEs : link.label}
               {active && <span className="ml-auto w-1.5 h-1.5 rounded-full bg-[#FBC7B7]" aria-hidden="true" />}
             </Link>
           );
@@ -108,13 +110,13 @@ function NavContent({
           className="flex items-center gap-2.5 px-3 min-h-11 text-sm font-semibold text-[#94A3B8] hover:text-white rounded-xl hover:bg-white/[0.08] transition-colors"
         >
           <ExternalLink className="w-4 h-4" aria-hidden="true" />
-          View website
+          {locale === "es" ? "Ver el sitio" : "View website"}
         </Link>
         <button
           onClick={() => signOut({ callbackUrl: `/${locale}/admin/login` })}
           className="w-full flex items-center gap-2.5 px-3 min-h-11 text-sm font-semibold text-[#FCA5A5] hover:bg-red-500/15 hover:text-[#FECACA] rounded-xl transition-colors"
         >
-          <LogOut className="w-4 h-4" aria-hidden="true" /> Sign out
+          <LogOut className="w-4 h-4" aria-hidden="true" /> {locale === "es" ? "Cerrar sesión" : "Sign out"}
         </button>
       </div>
     </div>

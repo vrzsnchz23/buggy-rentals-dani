@@ -3,6 +3,8 @@ import { formatCurrency, formatDate, parseItems, VEHICLES } from "@/lib/utils";
 import { AdminShell, AdminHeader, AdminCard, CardHeader, EmptyState } from "@/components/admin/AdminShell";
 import { StatCard } from "@/components/admin/StatCard";
 import { Badge } from "@/components/ui/Badge";
+import { addDays, cozumelToday, keyToDate } from "@/lib/rental";
+import { pointLabel, pointOf } from "@/lib/points";
 import { Car, DollarSign, Calendar, TrendingUp, ArrowRight, Clock, AlertTriangle, Ship, Hotel } from "lucide-react";
 import Link from "next/link";
 /** Shared by the table and the lists, so a status never renders two ways. */
@@ -33,13 +35,14 @@ function vehicleSummary(items: unknown) {
 export default async function DashboardPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
 
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const tomorrow = new Date(today);
-  tomorrow.setDate(tomorrow.getDate() + 1);
+  // Cozumel's day, not the server's: in UTC, "today" turned into tomorrow at
+  // 7 PM island time.
+  const todayKey = cozumelToday();
+  const today = keyToDate(todayKey);
+  const tomorrow = keyToDate(addDays(todayKey, 1));
 
-  const startOfMonth = new Date(today.getFullYear(), today.getMonth(), 1);
-  const endOfMonth = new Date(today.getFullYear(), today.getMonth() + 1, 0);
+  const startOfMonth = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), 1));
+  const startOfNext = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth() + 1, 1));
 
   const [allBookings, todayBookings, upcomingBookings, monthlyBookings, needsAction, recentBookings] =
     await Promise.all([
@@ -54,7 +57,7 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
         take: 5,
       }),
       db.booking.findMany({
-        where: { rentalDate: { gte: startOfMonth, lte: endOfMonth }, status: { not: "cancelled" } },
+        where: { rentalDate: { gte: startOfMonth, lt: startOfNext }, status: { not: "cancelled" } },
       }),
       /* ── New ──
          The dashboard reported totals but never said what needed doing, so
@@ -77,17 +80,17 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
   const unpaidToday = todayBookings.filter((b) => b.paymentStatus === "unpaid").length;
   const monthPaid = monthlyBookings.filter((b) => b.paymentStatus === "paid").length;
 
-  const now = new Date();
-  const greeting = now.getHours() < 12 ? "Good morning" : now.getHours() < 18 ? "Good afternoon" : "Good evening";
+  const hour = Number(new Intl.DateTimeFormat("en-US", { timeZone: "America/Cancun", hour: "numeric", hourCycle: "h23" }).format());
+  const greeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
 
   const bookingsHref = (qs: string) => `/${locale}/admin/bookings${qs ? `?${qs}` : ""}`;
-  const todayParam = `date=${today.toISOString().slice(0, 10)}`;
+  const todayParam = `date=${todayKey}`;
 
   return (
     <AdminShell locale={locale}>
       {/* The waving-hand emoji is gone: a screen reader read the greeting as
           "Good evening, Dani waving hand". */}
-      <AdminHeader title="Dashboard" eyebrow={`${greeting}, Dani`} meta={formatDate(new Date())} />
+      <AdminHeader title="Dashboard" eyebrow={`${greeting}, Dani`} meta={formatDate(todayKey)} />
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 mb-6">
         <StatCard
@@ -191,7 +194,7 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
                         <span className="inline-flex items-center gap-1">
                           {b.deliveryType === "pickup" ? (
                             <>
-                              <Ship className="w-3 h-3" aria-hidden="true" /> Port pickup
+                              <Ship className="w-3 h-3" aria-hidden="true" /> {pointLabel(pointOf(b), locale)}
                             </>
                           ) : (
                             <>

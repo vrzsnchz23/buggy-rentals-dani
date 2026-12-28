@@ -481,7 +481,7 @@
     "meetingPoint": "Punto de Encuentro",
     "meetingDesc": "Carr. Costera Sur Km 4.3 (dentro de la gasolinera Pemex), Cozumel, Q.R. — a minutos de los puertos de cruceros.",
     "hotelDelivery": "Entrega a Hoteles",
-    "hotelDesc": "Entregamos en resorts seleccionados de la isla. Indica tu hotel al reservar.",
+    "hotelDesc": "Entrega gratis en hoteles cercanos, y en resorts más lejanos con costo. Elige tu hotel al reservar.",
     "hours": "Horario: Lun–Dom · 8:00 AM – 5:00 PM",
     "chatWhatsapp": "Escríbenos por WhatsApp",
     "replyMinutes": "(+52) 987-274-3477 · ¡Respondemos en minutos!",
@@ -492,7 +492,7 @@
   "booking": {
     "title": "Reserva tu Vehículo",
     "subtitle": "Toma menos de 3 minutos",
-    "step1": "Vehículos y Fecha",
+    "step1": "Fecha y Vehículo",
     "step2": "Tus Datos",
     "step3": "Pago",
     "date": "Fecha de Renta",
@@ -515,9 +515,9 @@
     "cruiseArrival": "Hora de Llegada al Puerto",
     "notes": "Solicitudes especiales o notas",
     "paymentMethod": "Método de Pago",
-    "payOnline": "Pagar todo en línea ahora",
-    "payDeposit": "Pagar $25 de depósito ahora, el resto al recoger",
-    "payCash": "Pagar el total al recoger (efectivo)",
+    "payOnline": "Pagar el total en línea",
+    "payDeposit": "Reservar con un depósito",
+    "payCash": "Pagar todo en efectivo al recoger",
     "waiver": "Contrato de Renta y Exención",
     "waiverText": "Confirmo que tengo una licencia de conducir válida, que soy mayor de 18 años, y acepto los términos de renta, incluyendo: operación segura del vehículo, responsabilidad por infracciones de tránsito, devolución del vehículo en su condición original, y que el seguro de responsabilidad civil cubre únicamente daños a terceros. Entiendo que el depósito no es reembolsable en caso de no presentarme.",
     "waiverAccept": "He leído y acepto el contrato de renta",
@@ -610,7 +610,7 @@
       },
       {
         "q": "¿Pueden entregar en mi hotel?",
-        "a": "Sí, ofrecemos entrega en resorts seleccionados de la isla. Solo ingresa tu hotel al reservar y confirmaremos disponibilidad."
+        "a": "Sí. La entrega y recolección son gratis en hoteles cercanos al centro. Los resorts más lejanos, como Allegro, Occidental e Iberostar, tienen un costo de $35 USD por reserva, que no se cobra si rentas 3 días o más. Elige tu hotel al reservar y verás el precio exacto. La entrega depende de la disponibilidad de ese día; recoger en nuestras oficinas siempre es gratis."
       }
     ]
   },
@@ -662,7 +662,7 @@
       },
       {
         "heading": "2. Reserva y depósito",
-        "body": "Un depósito de $25 USD por vehículo asegura tu reservación. El saldo restante se paga al recoger, en efectivo (USD o MXN) o con tarjeta. El depósito se aplica a tu total — no es un cargo adicional."
+        "body": "Un depósito de $25 USD por vehículo asegura tu reservación, o puedes pagar el total en línea. Para rentas de hoy o mañana también puedes reservar sin depósito y pagar todo en efectivo al recoger. El saldo restante se paga al recoger, en efectivo (USD o MXN) o con tarjeta. El depósito se aplica a tu total — no es un cargo adicional."
       },
       {
         "heading": "3. Cancelaciones y no presentarse",
@@ -694,7 +694,7 @@
       },
       {
         "heading": "10. Entrega a hoteles",
-        "body": "La entrega es gratuita en resorts seleccionados de la isla, sujeta a disponibilidad y confirmada por nosotros después de reservar. Si no podemos entregar en tu hotel te avisaremos antes de tu fecha de renta y podrás cancelar con reembolso completo."
+        "body": "La entrega y recolección son gratis en hoteles cercanos al centro. Los resorts más lejanos tienen un costo de $35 USD por reserva, que no se cobra en rentas de 3 días o más. El costo se muestra antes de pagar. La entrega está sujeta a disponibilidad ese día, y si tu dirección no está en nuestra lista te confirmamos la entrega, y su costo si lo hay, antes de tu renta. Si no podemos entregar en tu hotel te avisaremos antes de tu fecha de renta y podrás cancelar con reembolso completo."
       },
       {
         "heading": "11. Fallas y asistencia",

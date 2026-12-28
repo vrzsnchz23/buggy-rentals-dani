@@ -279,10 +279,10 @@ export const TERMS = {
     en: "Any valid driver's licence from your own country. No international permit needed.",
     es: "Cualquier licencia de conducir vigente de tu país. No se necesita permiso internacional.",
   },
-  /** The deposit is optional: guests can also reserve and settle everything at pickup. */
+  /** Deposit first. Cash with nothing upfront is last-minute only: cashAllowed() in lib/rental.ts. */
   deposit: {
-    en: "Reserve with a $25 card deposit, or book with nothing upfront and pay in full at pickup.",
-    es: "Aparta con $25 de depósito con tarjeta, o reserva sin pagar nada y liquida todo al recoger.",
+    en: "Reserve with a $25 deposit per vehicle or pay in full online. Paying it all in cash at pickup is only for rentals today or tomorrow.",
+    es: "Aparta con $25 de depósito por vehículo o paga el total en línea. Pagar todo en efectivo al recoger es solo para rentas de hoy o mañana.",
   },
   balance: {
     en: "The balance is paid at pickup, in cash or by card.",

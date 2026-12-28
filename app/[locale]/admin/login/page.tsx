@@ -28,7 +28,7 @@ export default function LoginPage() {
       setError("Invalid email or password");
       setLoading(false);
     } else {
-      router.push(`/${locale}/admin/dashboard`);
+      router.push(`/${locale}/admin/today`);
     }
   }
 

@@ -2,9 +2,15 @@
 import { useLocale, useTranslations } from "next-intl";
 import { type BookingData } from "./BookingWizard";
 import { VEHICLES, VEHICLE_ORDER, calcCartDeposit, formatCurrency, type VehicleType, type CartItem } from "@/lib/utils";
+import { rentalDays } from "@/lib/rental";
+import { deliveryFee } from "@/lib/hotels";
+import { pointLabel, type BookingPoint } from "@/lib/points";
+import { MeetingPointPicker } from "./MeetingPointPicker";
+import { ChoiceCard } from "./ChoiceCard";
+import { useAvailability, useShips } from "./useFleet";
 import { Button } from "@/components/ui/Button";
 import { DatePicker, DateRangePicker } from "@/components/ui/DatePicker";
-import { MapPin, Hotel, Minus, Plus, Ship, Home, ShieldCheck } from "lucide-react";
+import { Minus, Plus, Ship, Home, ShieldCheck, Sailboat } from "lucide-react";
 
 interface Props {
   data: BookingData;
@@ -12,13 +18,6 @@ interface Props {
   /** Derives the patch from the state at apply time — see BookingWizard. */
   updateWith: (fn: (prev: BookingData) => Partial<BookingData>) => void;
   onNext: () => void;
-}
-
-function daysBetween(start: string, end: string): number {
-  if (!start || !end) return 1;
-  return Math.max(1, Math.round(
-    (new Date(end + "T12:00:00").getTime() - new Date(start + "T12:00:00").getTime()) / 86400000
-  ));
 }
 
 function buildItems(prev: CartItem[], type: VehicleType, qty: number, days: number): CartItem[] {
@@ -38,18 +37,45 @@ export function Step1DateGroup({ data, update, updateWith, onNext }: Props) {
   const locale = useLocale();
 
   const days = data.customerType === "staying"
-    ? daysBetween(data.rentalDate, data.returnDate)
+    ? rentalDays(data.rentalDate, data.returnDate)
     : 1;
 
+  const { data: availability } = useAvailability(data.rentalDate, data.returnDate);
+  const { data: calls, loading: shipsLoading } = useShips(data.customerType === "cruise" ? data.rentalDate : "");
+  const ships = calls?.ships ?? [];
+
+  /** How many of a type this guest could take, given where they want it. */
+  function freeFor(type: VehicleType): number {
+    const stock = VEHICLES[type].stock;
+    if (!availability) return stock;
+    if (availability.closed) return 0;
+    const free = availability.free[type];
+    // Before the place is chosen, show the best case, not a false "sold out".
+    const options: BookingPoint[] =
+      data.meetingPoint ? [data.meetingPoint]
+      : data.customerType === "ferry" ? ["downtown"]
+      : data.customerType === "cruise" ? ["puerta_maya", "ssa", "punta_langosta", "unsure"]
+      : ["downtown", "puerta_maya", "hotel"];
+    return Math.min(stock, Math.max(...options.map((p) => free[p])));
+  }
+
+  /**
+   * Changing how they arrive keeps the date and the vehicles: someone who took
+   * "cruise" for the ferry has nothing else to correct. The place does not
+   * carry over, and neither does a return date, which only a stay has.
+   */
   function setCustomerType(type: BookingData["customerType"]) {
+    if (type === data.customerType) return;
+    const items = recalcItems(data.items, 1);
     update({
       customerType: type,
       returnDate: "",
-      rentalDate: "",
-      items: recalcItems(data.items, 1),
-      totalAmount: data.items.reduce((s, i) => s + i.unitPrice * i.qty, 0),
-      depositAmount: calcCartDeposit(data.items),
-      deliveryType: type === "cruise" ? "pickup" : data.deliveryType,
+      items,
+      totalAmount: items.reduce((s, i) => s + i.subtotal, 0),
+      meetingPoint: type === "ferry" ? "downtown" : undefined,
+      cruiseShip: "",
+      cruiseArrival: undefined,
+      arrivalFromSchedule: false,
     });
   }
 
@@ -65,7 +91,7 @@ export function Step1DateGroup({ data, update, updateWith, onNext }: Props) {
   function changeQty(type: VehicleType, delta: number) {
     updateWith((prev) => {
       const prevDays = prev.customerType === "staying"
-        ? daysBetween(prev.rentalDate, prev.returnDate)
+        ? rentalDays(prev.rentalDate, prev.returnDate)
         : 1;
       const current = prev.items.find((i) => i.type === type)?.qty ?? 0;
       const updated = buildItems(prev.items, type, current + delta, prevDays);
@@ -81,8 +107,19 @@ export function Step1DateGroup({ data, update, updateWith, onNext }: Props) {
     return data.items.find((i) => i.type === type)?.qty ?? 0;
   }
 
+  /** A one-day rental. Another day has other ships, so the ship goes too. */
+  function handleDay(val: string) {
+    if (val === data.rentalDate) return;
+    update({
+      rentalDate: val,
+      ...(data.customerType === "cruise"
+        ? { meetingPoint: undefined, cruiseShip: "", cruiseArrival: undefined, arrivalFromSchedule: false }
+        : {}),
+    });
+  }
+
   function handleStartDate(val: string) {
-    const newDays = data.returnDate ? daysBetween(val, data.returnDate) : 1;
+    const newDays = data.returnDate ? rentalDays(val, data.returnDate) : 1;
     const updated = recalcItems(data.items, newDays);
     update({
       rentalDate: val,
@@ -93,7 +130,7 @@ export function Step1DateGroup({ data, update, updateWith, onNext }: Props) {
   }
 
   function handleEndDate(val: string) {
-    const newDays = val ? daysBetween(data.rentalDate, val) : 1;
+    const newDays = val ? rentalDays(data.rentalDate, val) : 1;
     const updated = recalcItems(data.items, newDays);
     update({
       returnDate: val,
@@ -104,76 +141,112 @@ export function Step1DateGroup({ data, update, updateWith, onNext }: Props) {
   }
 
   const hasVehicles = data.items.some((i) => i.qty > 0);
-  const dateReady = data.customerType === "cruise"
-    ? !!data.rentalDate
-    : !!data.rentalDate && !!data.returnDate;
-  const canProceed =
-    dateReady &&
-    hasVehicles &&
-    (data.deliveryType === "pickup" || !!data.hotelName);
+  const dateReady = data.customerType === "staying"
+    ? !!data.rentalDate && !!data.returnDate
+    : !!data.rentalDate;
+  const placeReady =
+    !!data.meetingPoint &&
+    (data.meetingPoint !== "hotel" || !!data.hotelName?.trim()) &&
+    (data.meetingPoint !== "unsure" || !!data.cruiseShip?.trim());
+  const closed = Boolean(availability?.closed);
+  const overbooked = data.items.filter((i) => i.qty > freeFor(i.type));
+  const canProceed = dateReady && hasVehicles && placeReady && !closed && overbooked.length === 0;
+  const fee = data.meetingPoint === "hotel" ? deliveryFee(data.hotelName, days) : 0;
 
   // A disabled button with no reason is a dead end — spell out what's still needed.
   const es = locale === "es";
   const missing: string[] = [];
-  if (!hasVehicles) missing.push(es ? "elige al menos un vehículo" : "pick at least one vehicle");
   if (!dateReady) {
     missing.push(
-      data.customerType === "cruise"
-        ? es ? "elige tu fecha" : "choose your date"
-        : es ? "elige fechas de inicio y regreso" : "choose pickup and return dates"
+      data.customerType === "staying"
+        ? es ? "elige fechas de inicio y regreso" : "choose pickup and return dates"
+        : es ? "elige tu fecha" : "choose your date"
+    );
+  } else if (!placeReady) {
+    missing.push(
+      data.meetingPoint === "hotel" ? (es ? "elige tu hotel" : "choose your hotel")
+      : data.meetingPoint === "unsure" ? (es ? "escribe el nombre de tu barco" : "enter your ship's name")
+      : data.customerType === "cruise"
+        ? ships.length ? (es ? "elige tu barco" : "choose your ship") : (es ? "elige tu muelle" : "choose your pier")
+        : es ? "elige dónde recogerlo" : "choose where to pick it up"
     );
   }
-  if (data.deliveryType === "hotel_delivery" && !data.hotelName) {
-    missing.push(es ? "escribe el nombre de tu hotel" : "enter your hotel name");
-  }
+  if (!hasVehicles) missing.push(es ? "elige al menos un vehículo" : "pick at least one vehicle");
 
   return (
     <div className="space-y-6">
       <div>
         <h2 className="text-2xl font-black text-[#1B4F72] mb-1">{t("step1")}</h2>
-        <p className="text-[#5A616B] text-sm">{es ? "Elige tus vehículos, fechas y punto de entrega" : "Choose your vehicles, dates and pickup preference"}</p>
+        <p className="text-[#5A616B] text-sm">{es ? "Cómo llegas, cuándo y qué vehículo quieres" : "How you're arriving, when, and what you'd like to drive"}</p>
       </div>
 
-      {/* Customer type */}
+      {/* How they arrive.
+          It used to offer "Cruise ship" or "Staying in Cozumel", so day-trippers
+          on the Playa del Carmen ferry — who arrive on a boat, for the day —
+          picked the cruise and were expected at a pier they never reach. */}
       <div>
-        {/* A heading for a pair of buttons, so <p> + role="group" rather than
-            a <label> with nothing to point at. */}
-        <p className="form-label mb-3 block" id="visit-type">{es ? "¿Cómo visitas Cozumel?" : "How are you visiting Cozumel?"}</p>
-        <div className="grid grid-cols-2 gap-3" role="group" aria-labelledby="visit-type">
-          <button
-            type="button"
+        <p className="form-label mb-3 block" id="visit-type">{es ? "¿Cómo llegas a Cozumel?" : "How are you getting to Cozumel?"}</p>
+        <div className="space-y-2.5" role="group" aria-labelledby="visit-type">
+          <ChoiceCard
+            icon={Ship}
+            selected={data.customerType === "cruise"}
             onClick={() => setCustomerType("cruise")}
-            aria-pressed={data.customerType === "cruise"}
-            className={`p-4 rounded-xl border-2 text-left transition-all ${
-              data.customerType === "cruise"
-                ? "border-[#1B4F72] bg-[#1B4F72]/5"
-                : "border-gray-200 hover:border-gray-300"
-            }`}
-          >
-            <Ship className={`w-5 h-5 mb-2 ${data.customerType === "cruise" ? "text-[#1B4F72]" : "text-[#5A616B]"}`} />
-            <div className={`font-semibold text-sm ${data.customerType === "cruise" ? "text-[#1B4F72]" : "text-[#44505E]"}`}>
-              {es ? "Crucero" : "Cruise ship"}
-            </div>
-            <div className="text-xs text-[#5A616B] mt-0.5">{es ? "Visita de un día desde el puerto" : "Day trip from port"}</div>
-          </button>
-          <button
-            type="button"
+            title={es ? "En un crucero" : "On a cruise ship"}
+            detail={es ? "Mi crucero hace escala aquí: Carnival, Royal Caribbean, MSC…" : "My cruise stops here for the day: Carnival, Royal Caribbean, MSC…"}
+          />
+          <ChoiceCard
+            icon={Sailboat}
+            selected={data.customerType === "ferry"}
+            onClick={() => setCustomerType("ferry")}
+            title={es ? "En el ferry desde Playa del Carmen" : "On the ferry from Playa del Carmen"}
+            detail={es ? "Vengo solo por el día desde Playa, Cancún o Tulum" : "Just for the day, from Playa, Cancun or Tulum"}
+          />
+          <ChoiceCard
+            icon={Home}
+            selected={data.customerType === "staying"}
             onClick={() => setCustomerType("staying")}
-            aria-pressed={data.customerType === "staying"}
-            className={`p-4 rounded-xl border-2 text-left transition-all ${
-              data.customerType === "staying"
-                ? "border-[#1B4F72] bg-[#1B4F72]/5"
-                : "border-gray-200 hover:border-gray-300"
-            }`}
-          >
-            <Home className={`w-5 h-5 mb-2 ${data.customerType === "staying" ? "text-[#1B4F72]" : "text-[#5A616B]"}`} />
-            <div className={`font-semibold text-sm ${data.customerType === "staying" ? "text-[#1B4F72]" : "text-[#44505E]"}`}>
-              {es ? "Hospedado en Cozumel" : "Staying in Cozumel"}
-            </div>
-            <div className="text-xs text-[#5A616B] mt-0.5">{es ? "Hotel, condominio o casa vacacional" : "Hotel, condo or vacation rental"}</div>
-          </button>
+            title={es ? "Me hospedo en Cozumel" : "I'm staying in Cozumel"}
+            detail={es ? "Hotel, condominio o Airbnb en la isla" : "Hotel, condo or Airbnb on the island"}
+          />
         </div>
       </div>
+
+      {/* Date picker */}
+      <div>
+        <p className="form-label mb-3 block">{t("date")}</p>
+        {data.customerType !== "staying" ? (
+          <DatePicker
+            value={data.rentalDate}
+            onChange={handleDay}
+          />
+        ) : (
+          <DateRangePicker
+            startDate={data.rentalDate}
+            endDate={data.returnDate}
+            onStartChange={handleStartDate}
+            onEndChange={handleEndDate}
+          />
+        )}
+        {closed && (
+          <p className="mt-3 rounded-xl bg-amber-50 px-4 py-3 text-sm font-semibold text-[#92400e]" role="status">
+            {es ? "No operamos en una de esas fechas. Elige otra, por favor." : "We're closed on one of those dates. Please choose another."}
+          </p>
+        )}
+      </div>
+
+      {dateReady && (
+        <MeetingPointPicker
+          // A new day brings other ships, so the picker starts over with it.
+          key={`${data.customerType}-${data.customerType === "cruise" ? data.rentalDate : ""}`}
+          data={data}
+          update={update}
+          onSwitchToFerry={() => setCustomerType("ferry")}
+          ships={ships}
+          shipsLoading={shipsLoading}
+          availability={availability}
+          days={days}
+        />
+      )}
 
       {/* Vehicle selector */}
       <div className="space-y-3" role="group" aria-labelledby="vehicle-picker">
@@ -189,6 +262,7 @@ export function Step1DateGroup({ data, update, updateWith, onNext }: Props) {
           const qty = getQty(type);
           const selected = qty > 0;
           const name = es ? v.labelEs : v.label;
+          const free = freeFor(type);
           return (
             <div
               key={type}
@@ -245,7 +319,7 @@ export function Step1DateGroup({ data, update, updateWith, onNext }: Props) {
                   <button
                     type="button"
                     onClick={() => changeQty(type, 1)}
-                    disabled={qty >= v.stock}
+                    disabled={qty >= free}
                     aria-label={es ? `Agregar un ${name}` : `Add one ${name}`}
                     className="w-11 h-11 rounded-full border-2 border-gray-200 flex items-center justify-center text-[#44505E] hover:border-[#1B4F72] hover:text-[#1B4F72] transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
                   >
@@ -254,6 +328,13 @@ export function Step1DateGroup({ data, update, updateWith, onNext }: Props) {
                   </div>
                 </div>
               </div>
+              {data.rentalDate && !closed && (free === 0 || free <= 2 || qty > free) && v.stock > 0 && (
+                <p className={`mt-2 text-xs font-semibold ${free === 0 || qty > free ? "text-[#b91c1c]" : "text-[#92400e]"}`} role="status">
+                  {free === 0
+                    ? es ? "Agotado para esa fecha y lugar" : "Sold out for that date and place"
+                    : es ? `Solo ${free === 1 ? "queda" : "quedan"} ${free}` : `Only ${free} left`}
+                </p>
+              )}
               {selected && (
                 <div className="mt-2 pt-2 border-t border-[#1B4F72]/10 flex justify-between text-xs">
                   <span className="text-[#5A616B]">
@@ -267,24 +348,6 @@ export function Step1DateGroup({ data, update, updateWith, onNext }: Props) {
         })}
       </div>
 
-      {/* Date picker */}
-      <div>
-        <p className="form-label mb-3 block">{t("date")}</p>
-        {data.customerType === "cruise" ? (
-          <DatePicker
-            value={data.rentalDate}
-            onChange={(val) => update({ rentalDate: val })}
-          />
-        ) : (
-          <DateRangePicker
-            startDate={data.rentalDate}
-            endDate={data.returnDate}
-            onStartChange={handleStartDate}
-            onEndChange={handleEndDate}
-          />
-        )}
-      </div>
-
       {/* Total pill */}
       {hasVehicles && (
         <div className="bg-[#F5F0EB] rounded-xl p-4 flex items-center justify-between">
@@ -294,91 +357,21 @@ export function Step1DateGroup({ data, update, updateWith, onNext }: Props) {
               .map((i) => `${i.qty}× ${es ? VEHICLES[i.type].labelEs : VEHICLES[i.type].label}`)
               .join(", ")}
             {days > 1 && <span className="ml-1 text-[#5A616B]">· {days} {es ? "días" : "days"}</span>}
+            {fee > 0 && <span className="block">+ {es ? "entrega en hotel" : "hotel delivery"} {formatCurrency(fee)}</span>}
           </div>
           <div className="text-right">
-            <div className="font-black text-[#C05232] text-xl">{formatCurrency(data.totalAmount)}</div>
+            <div className="font-black text-[#C05232] text-xl">{formatCurrency(data.totalAmount + fee)}</div>
             <div className="text-xs text-[#5A616B]">total</div>
           </div>
         </div>
       )}
 
-      {/* Delivery type — hide for cruise (always pickup) */}
-      {data.customerType === "staying" && (
-        <div>
-          <p className="form-label" id="delivery-type">{t("delivery")}</p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3" role="group" aria-labelledby="delivery-type">
-            <button
-              type="button"
-              onClick={() => update({ deliveryType: "pickup" })}
-              aria-pressed={data.deliveryType === "pickup"}
-              className={`p-4 rounded-xl border-2 text-left transition-all ${
-                data.deliveryType === "pickup"
-                  ? "border-[#1B4F72] bg-[#1B4F72]/5"
-                  : "border-gray-200 hover:border-gray-300"
-              }`}
-            >
-              <MapPin className="w-5 h-5 text-[#1B4F72] mb-2" />
-              <div className="font-semibold text-sm text-[#1B4F72]">{t("pickupOption")}</div>
-            </button>
-            <button
-              type="button"
-              onClick={() => update({ deliveryType: "hotel_delivery" })}
-              aria-pressed={data.deliveryType === "hotel_delivery"}
-              className={`p-4 rounded-xl border-2 text-left transition-all ${
-                data.deliveryType === "hotel_delivery"
-                  ? "border-[#1B4F72] bg-[#1B4F72]/5"
-                  : "border-gray-200 hover:border-gray-300"
-              }`}
-            >
-              <Hotel className="w-5 h-5 text-[#1B4F72] mb-2" />
-              <div className="font-semibold text-sm text-[#1B4F72]">{t("deliveryOption")}</div>
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* Cruise pickup note */}
-      {data.customerType === "cruise" && (
-        <div>
-          <p className="form-label">{t("delivery")}</p>
-          <div className="p-4 rounded-xl border-2 border-[#1B4F72] bg-[#1B4F72]/5 flex items-start gap-3">
-            <MapPin className="w-5 h-5 text-[#1B4F72] mt-0.5 shrink-0" />
-            <div>
-              <div className="font-semibold text-sm text-[#1B4F72]">{t("pickupOption")}</div>
-              <div className="text-xs text-[#5A616B] mt-0.5">{es ? "Frente a las terminales Puerta Maya y SSA" : "Across the street from Puerta Maya & SSA terminals"}</div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Hotel fields */}
-      {data.customerType === "staying" && data.deliveryType === "hotel_delivery" && (
-        <div className="space-y-4 animate-fade-in">
-          <div>
-            <label className="form-label" htmlFor="hotel-name">{t("hotelName")} *</label>
-            <input
-              id="hotel-name"
-              type="text"
-              autoComplete="off"
-              className="form-input"
-              placeholder={es ? "ej. Iberostar Cozumel" : "e.g. Iberostar Cozumel"}
-              value={data.hotelName || ""}
-              onChange={(e) => update({ hotelName: e.target.value })}
-            />
-          </div>
-          <div>
-            <label className="form-label" htmlFor="hotel-room">{es ? "Número de habitación" : "Room Number"} <span className="text-[#5A616B] font-normal">({es ? "opcional" : "optional"})</span></label>
-            <input
-              id="hotel-room"
-              type="text"
-              className="form-input"
-              placeholder={es ? "ej. 214" : "e.g. 214"}
-              value={data.hotelAddress || ""}
-              onChange={(e) => update({ hotelAddress: e.target.value })}
-            />
-            <p className="text-xs text-[#5A616B] mt-1">{es ? "No te preocupes si aún no lo tienes — confirmamos los detalles por WhatsApp." : "Don't worry if you don't have it yet — we'll confirm details via WhatsApp."}</p>
-          </div>
-        </div>
+      {overbooked.length > 0 && !closed && data.meetingPoint && (
+        <p className="rounded-xl bg-red-50 px-4 py-3 text-sm font-semibold text-[#b91c1c]" role="alert">
+          {es
+            ? `No tenemos tantos vehículos para ${pointLabel(data.meetingPoint, "es")} en esa fecha. Cambia la cantidad, la fecha o el lugar.`
+            : `We don't have that many vehicles for ${pointLabel(data.meetingPoint, "en")} on that date. Change the number, the date or the place.`}
+        </p>
       )}
 
       {/* Written policy (terms §3), surfaced where someone decides whether to

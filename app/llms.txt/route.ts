@@ -1,4 +1,5 @@
 import { BUSINESS, FLEET, PRICES, TERMS, PIERS, INSURANCE, BACK_TO_SHIP, FOUNDER, UNCONFIRMED } from "@/lib/business";
+import { DELIVERY } from "@/lib/hotels";
 import { SITE_URL } from "@/lib/seo";
 
 /**
@@ -36,7 +37,7 @@ export function GET() {
     `- ${INSURANCE.included.en}`,
     `- ${INSURANCE.collisionOptional.en}`,
     "- Free entry to San Francisco Beach Club is included. The club asks for a food and drink minimum of up to $20 USD per person.",
-    "- Hotel delivery available in Cozumel.",
+    `- Hotel delivery and collection: free at hotels near town. Farther resorts (such as Allegro, Occidental and Iberostar) are $${DELIVERY.farFeeUsd} USD per booking, waived for rentals of ${DELIVERY.freeFromDays} days or more.`,
     `- Booking: ${SITE_URL}/en/book · WhatsApp: ${telephone}`,
     `- Founded in ${BUSINESS.foundingDate}. Owned and run by Dani, a ${FOUNDER.generationsOnIsland}rd-generation Cozumel local.`,
   ];

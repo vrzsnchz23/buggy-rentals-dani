@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { Navbar } from "@/components/Navbar";
-import { BUSINESS } from "@/lib/business";
 import { Footer } from "@/components/Footer";
 import { db } from "@/lib/db";
 import { formatCurrency, formatDate, parseItems, VEHICLES } from "@/lib/utils";
 import { CheckCircle, MessageCircle } from "lucide-react";
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
+import { dateToKey } from "@/lib/rental";
+import { POINTS, pointLabel, pointOf } from "@/lib/points";
 import { PurchaseEvent } from "@/components/PurchaseEvent";
 
 /**
@@ -90,10 +91,13 @@ export default async function ConfirmationPage({ searchParams }: Props) {
 
   const arrival = booking.cruiseArrival
     ? new Date(booking.cruiseArrival).toLocaleTimeString(es ? "es-MX" : "en-US", {
-        hour: "2-digit",
+        hour: "numeric",
         minute: "2-digit",
+        timeZone: "UTC",
       })
     : null;
+  const point = pointOf(booking);
+  const place = POINTS[point];
 
   return (
     <>
@@ -127,8 +131,8 @@ export default async function ConfirmationPage({ searchParams }: Props) {
                 label={t("date")}
                 value={
                   booking.returnDate
-                    ? `${formatDate(booking.rentalDate, locale)} → ${formatDate(booking.returnDate, locale)}`
-                    : formatDate(booking.rentalDate, locale)
+                    ? `${formatDate(dateToKey(booking.rentalDate), locale)} → ${formatDate(dateToKey(booking.returnDate), locale)}`
+                    : formatDate(dateToKey(booking.rentalDate), locale)
                 }
               />
               {parseItems(booking.items)
@@ -143,11 +147,12 @@ export default async function ConfirmationPage({ searchParams }: Props) {
               <Detail
                 label={t("confirmPickup")}
                 value={
-                  booking.deliveryType === "pickup"
-                    ? t("confirmMeetingPoint")
-                    : `${es ? "Hotel" : "Hotel"}: ${booking.hotelName}`
+                  point === "hotel" ? `Hotel: ${booking.hotelName}` : pointLabel(point, locale)
                 }
               />
+              {booking.deliveryFee > 0 && (
+                <Detail label={es ? "Entrega en hotel" : "Hotel delivery"} value={formatCurrency(booking.deliveryFee)} />
+              )}
               <Detail label={t("totalPrice")} value={formatCurrency(booking.totalAmount)} />
               <Detail label={t("confirmPayment")} value={paymentLabel} />
             </div>
@@ -178,20 +183,18 @@ export default async function ConfirmationPage({ searchParams }: Props) {
             <ul className="mt-2 space-y-1">
               <li>📧 {t("nextEmail")}</li>
               <li>📱 {t("nextWhatsapp")}</li>
-              {booking.deliveryType === "hotel_delivery" ? (
+              {point === "hotel" ? (
                 <li>🏨 {t("nextDeliver", { hotel: booking.hotelName ?? "" })}</li>
               ) : (
                 <li>
                   📍{" "}
-                  <a
-                    href={BUSINESS.googleMapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline text-[#1B4F72]"
-                  >
-                    {t("nextMeet")}
-                  </a>
-                  {arrival ? ` — ${t("nextShipArrives", { time: arrival })}` : ` — ${t("nextWeOpen")}`}
+                  {place.directions[es ? "es" : "en"]}{" "}
+                  {place.mapsUrl && (
+                    <a href={place.mapsUrl} target="_blank" rel="noopener noreferrer" className="underline text-[#1B4F72]">
+                      {es ? "Ver en Google Maps" : "Open in Google Maps"}
+                    </a>
+                  )}
+                  {arrival && booking.customerType === "cruise" ? ` (${t("nextShipArrives", { time: arrival })})` : ""}
                 </li>
               )}
               <li>🪪 {t("nextLicense")}</li>

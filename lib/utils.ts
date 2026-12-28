@@ -83,6 +83,24 @@ export const VEHICLE_ORDER = ["compact", "buggy", "jimny"] as const;
 
 export type VehicleType = keyof typeof VEHICLES;
 
+/** Names short enough for the panel, where the day has to be read at a glance. */
+export const SHORT: Record<VehicleType, { en: string; es: string }> = {
+  compact: { en: "Sedan", es: "Sedán" },
+  buggy: { en: "Buggy", es: "Buggy" },
+  jimny: { en: "Jimny", es: "Jimny" },
+};
+const PLURAL: typeof SHORT = {
+  compact: { en: "Sedans", es: "Sedanes" },
+  buggy: { en: "Buggies", es: "Buggies" },
+  jimny: { en: "Jimnys", es: "Jimnys" },
+};
+
+/** "2 Buggies". A type that no longer exists is shown as it was stored. */
+export function countVehicles(type: VehicleType, qty: number, locale: string) {
+  const names = (qty === 1 ? SHORT : PLURAL)[type];
+  return `${qty} ${names?.[locale === "es" ? "es" : "en"] ?? type}`;
+}
+
 export type CartItem = {
   type: VehicleType;
   qty: number;

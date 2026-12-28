@@ -32,6 +32,16 @@ model Booking {
   hotelName     String?
   hotelAddress  String?
 
+  /// Where the guest meets the car: a key of POINTS in lib/points.ts.
+  /// NULL on bookings made before the form asked; pointOf() places those.
+  meetingPoint       String?
+  /// "guest" chose it, "calendar" came from the port authority, "admin" set it.
+  meetingPointSource String?
+  /// Hotel delivery charge, already inside totalAmount.
+  deliveryFee        Float     @default(0)
+  /// Set with one tap from the Today screen when the keys change hands.
+  handedOverAt       DateTime?
+
   status          String  @default("pending")
   paymentStatus   String  @default("unpaid")
   stripePaymentId String?
@@ -60,6 +70,55 @@ model BlockedDate {
   date      DateTime
   reason    String?
   createdAt DateTime @default(now())
+}
+
+/// Vehicles out of service: workshop, borrowed, sold. Both ends inclusive;
+/// a NULL endDate means "until I say so".
+model VehicleBlock {
+  id          String    @id @default(cuid())
+  vehicleType String
+  qty         Int       @default(1)
+  startDate   DateTime
+  endDate     DateTime?
+  reason      String?
+  createdAt   DateTime  @default(now())
+}
+
+/// How many vehicles of a type are set aside for a delivery point on one day.
+/// No row: the point shares whatever is not set aside. qty 0: closed that day.
+model FleetAllocation {
+  id          String   @id @default(cuid())
+  date        DateTime
+  point       String
+  vehicleType String
+  qty         Int
+  updatedAt   DateTime @updatedAt
+
+  @@unique([date, point, vehicleType])
+}
+
+/// One ship in port, copied from the port authority's public schedule.
+model CruiseCall {
+  id         String   @id @default(cuid())
+  month      String
+  date       DateTime
+  departDate DateTime
+  ship       String
+  point      String?
+  eta        String
+  etd        String
+  cancelled  Boolean  @default(false)
+
+  @@index([month])
+  @@index([date])
+}
+
+/// When each month of that schedule was last read, so it is not read on every visit.
+model CruiseSync {
+  month       String    @id
+  attemptedAt DateTime
+  syncedAt    DateTime?
+  ships       Int       @default(0)
 }
 
 model AdminUser {

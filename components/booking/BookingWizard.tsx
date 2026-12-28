@@ -9,6 +9,9 @@ import { Check, MessageCircle } from "lucide-react";
 import { cn, VEHICLES, calcCartTotal, calcCartDeposit } from "@/lib/utils";
 import type { CartItem, VehicleType } from "@/lib/utils";
 import { BUSINESS } from "@/lib/business";
+import type { BookingPoint } from "@/lib/points";
+import { deliveryFee } from "@/lib/hotels";
+import { rentalDays } from "@/lib/rental";
 
 /** Digits only, the form wa.me wants. */
 const WHATSAPP_NUMBER = BUSINESS.telephoneE164.replace(/\D/g, "");
@@ -16,22 +19,25 @@ const WHATSAPP_NUMBER = BUSINESS.telephoneE164.replace(/\D/g, "");
 export type { CartItem };
 
 export type BookingData = {
-  customerType: "cruise" | "staying";
+  customerType: "cruise" | "ferry" | "staying";
   rentalDate: string;
   returnDate: string;
   items: CartItem[];
+  /** Vehicles only; the hotel delivery fee is added where it is shown. */
   totalAmount: number;
   depositAmount: number;
-  deliveryType: "pickup" | "hotel_delivery";
+  /** Undefined until the guest has said where. */
+  meetingPoint?: BookingPoint;
   hotelName?: string;
   hotelAddress?: string;
   guestName: string;
   guestEmail: string;
   guestPhone: string;
   driversLicense: string;
-  cruiseName?: string;
   cruiseShip?: string;
   cruiseArrival?: string;
+  /** The hour came from the port schedule, so there is no need to ask. */
+  arrivalFromSchedule?: boolean;
   notes?: string;
   paymentMethod: "online_full" | "online_deposit" | "cash";
   waiverAccepted: boolean;
@@ -51,7 +57,6 @@ function makeInitial(initialDate?: string, initialType?: string): BookingData {
     items,
     totalAmount: calcCartTotal(items),
     depositAmount: calcCartDeposit(items),
-    deliveryType: "pickup",
     guestName: "",
     guestEmail: "",
     guestPhone: "",
@@ -61,7 +66,9 @@ function makeInitial(initialDate?: string, initialType?: string): BookingData {
   };
 }
 
-const STORAGE_KEY = "buggy_booking_draft";
+// Renamed with the new questions: a draft from the old form has no meeting
+// point and would open half-filled.
+const STORAGE_KEY = "buggy_booking_draft_v2";
 
 export function BookingWizard({ initialDate, initialType }: { initialDate?: string; initialType?: string }) {
   const t = useTranslations("booking");
@@ -105,6 +112,9 @@ export function BookingWizard({ initialDate, initialType }: { initialDate?: stri
           ...draft,
           rentalDate: initialDate || draft.rentalDate,
           returnDate: initialDate ? "" : draft.returnDate,
+          ...(initialDate && initialDate !== draft.rentalDate
+            ? { meetingPoint: draft.customerType === "ferry" ? ("downtown" as const) : undefined, cruiseShip: "", cruiseArrival: undefined, arrivalFromSchedule: false }
+            : {}),
           items: initialType ? fresh.items : draft.items,
           totalAmount: initialType ? fresh.totalAmount : draft.totalAmount,
           depositAmount: initialType ? fresh.depositAmount : draft.depositAmount,
@@ -177,7 +187,15 @@ export function BookingWizard({ initialDate, initialType }: { initialDate?: stri
       const res = await fetch("/api/bookings", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, locale }),
+        // The server works the price out by itself; this total only lets it
+        // notice that the guest was looking at a different one.
+        body: JSON.stringify({
+          ...data,
+          totalAmount:
+            data.totalAmount +
+            (data.meetingPoint === "hotel" ? deliveryFee(data.hotelName, rentalDays(data.rentalDate, data.returnDate)) : 0),
+          locale,
+        }),
       });
       const json = await res.json();
       if (!res.ok) throw new Error(json.error || "Something went wrong");
@@ -205,8 +223,8 @@ export function BookingWizard({ initialDate, initialType }: { initialDate?: stri
           </p>
           <p>
             {locale === "es"
-              ? "Si tu tarjeta no fue aceptada, puedes hacer tu reserva eligiendo pago en efectivo al momento de la renta. Tu reserva quedará guardada y confirmada de igual manera."
-              : "If your card wasn't accepted, you can still book by choosing cash payment at pickup. Your reservation will be saved and confirmed regardless."}
+              ? "Tu reserva todavía no está hecha. Tus datos siguen aquí: puedes intentarlo de nuevo o con otra tarjeta. Si tu tarjeta no pasa, escríbenos por WhatsApp y te ayudamos."
+              : "Your booking isn't made yet. Your details are still here, so you can try again or use another card. If your card won't go through, message us on WhatsApp and we'll help."}
           </p>
         </div>
       )}

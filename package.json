@@ -8,6 +8,7 @@
     "postinstall": "prisma generate",
     "start": "next start",
     "lint": "eslint",
+    "test": "npx --yes tsx --test tests/*.test.ts",
     "db:init": "node scripts/init-db.mjs",
     "images:report": "node scripts/optimize-images.mjs",
     "images:optimize": "node scripts/optimize-images.mjs --apply",

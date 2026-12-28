@@ -3,6 +3,7 @@ import { getResend } from "@/lib/resend";
 import { db } from "@/lib/db";
 import { adminSession } from "@/lib/auth";
 import { formatDate } from "@/lib/utils";
+import { isBookingPoint } from "@/lib/points";
 
 export async function PATCH(
   req: NextRequest,
@@ -36,6 +37,24 @@ export async function PATCH(
     }
 
     data[key] = body[key];
+  }
+
+  // Moving a booking to another pier, to downtown or to a hotel.
+  if ("meetingPoint" in body) {
+    if (!isBookingPoint(body.meetingPoint)) {
+      return NextResponse.json({ error: "Unknown meeting point" }, { status: 400 });
+    }
+    data.meetingPoint = body.meetingPoint;
+    data.meetingPointSource = "admin";
+    data.deliveryType = body.meetingPoint === "hotel" ? "hotel_delivery" : "pickup";
+  }
+  // The keys changed hands. A guest who has the car is a confirmed guest.
+  if ("handedOver" in body) {
+    data.handedOverAt = body.handedOver ? new Date() : null;
+    if (body.handedOver) {
+      const current = await db.booking.findUnique({ where: { id }, select: { status: true } });
+      if (current?.status === "pending") data.status = "confirmed";
+    }
   }
 
   if (Object.keys(data).length === 0) {

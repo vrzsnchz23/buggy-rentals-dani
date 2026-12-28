@@ -6,6 +6,7 @@ import Link from "next/link";
 import { BookingsSearch } from "@/components/admin/BookingsSearch";
 import { ArrowRight, List, CalendarDays, X, Ship, Hotel, ChevronLeft, ChevronRight } from "lucide-react";
 import { ClickableRow } from "@/components/admin/ClickableRow";
+import { pointLabel, pointOf } from "@/lib/points";
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -264,7 +265,7 @@ export default async function BookingsPage({ params, searchParams }: Props) {
                       <span className="inline-flex items-center gap-1.5">
                         {b.deliveryType === "pickup" ? (
                           <>
-                            <Ship className="w-3.5 h-3.5 shrink-0" aria-hidden="true" /> Port pickup
+                            <Ship className="w-3.5 h-3.5 shrink-0" aria-hidden="true" /> {pointLabel(pointOf(b), locale)}
                           </>
                         ) : (
                           <>

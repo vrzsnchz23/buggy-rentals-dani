@@ -3,6 +3,9 @@ import { formatCurrency, formatDate, parseItems, VEHICLES } from "@/lib/utils";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { Badge } from "@/components/ui/Badge";
 import { BookingActions } from "@/components/admin/BookingActions";
+import { PointSelect } from "@/components/admin/PointSelect";
+import { pointOf } from "@/lib/points";
+import { balanceOf, dateToKey } from "@/lib/rental";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ChevronLeft, Car, MapPin, CreditCard, FileText, User, CheckCircle2, XCircle } from "lucide-react";
@@ -66,7 +69,10 @@ export default async function BookingDetailPage({ params }: Props) {
               </Section>
 
               <Section title="Rental Details" icon={<Car className="w-4 h-4" />} color="orange">
-                <Row label="Date" value={formatDate(booking.rentalDate)} />
+                <Row
+                  label="Date"
+                  value={`${formatDate(dateToKey(booking.rentalDate))}${booking.returnDate ? ` → ${formatDate(dateToKey(booking.returnDate))}` : ""}`}
+                />
                 {parseItems(booking.items)
                   .filter((i) => i.qty > 0)
                   .map((item, idx) => (
@@ -80,15 +86,17 @@ export default async function BookingDetailPage({ params }: Props) {
                       value={Number.isFinite(item.subtotal) ? formatCurrency(item.subtotal) : "—"}
                     />
                   ))}
-                <Row label="Pickup" value={booking.deliveryType === "pickup" ? "Port meeting point" : "Hotel delivery"} />
+                {booking.deliveryFee > 0 && <Row label="Hotel delivery fee" value={formatCurrency(booking.deliveryFee)} />}
+                <PointSelect id={booking.id} value={pointOf(booking)} locale={locale} />
                 {booking.hotelName && <Row label="Hotel" value={booking.hotelName} />}
                 {booking.hotelAddress && <Row label="Hotel Address" value={booking.hotelAddress} />}
                 {booking.cruiseArrival && (
                   <Row
-                    label="Port Arrival Time"
-                    value={new Date(booking.cruiseArrival).toLocaleTimeString([], {
-                      hour: "2-digit",
+                    label="Arrival time"
+                    value={new Date(booking.cruiseArrival).toLocaleTimeString("en-US", {
+                      hour: "numeric",
                       minute: "2-digit",
+                      timeZone: "UTC",
                     })}
                   />
                 )}
@@ -113,8 +121,9 @@ export default async function BookingDetailPage({ params }: Props) {
               <Section title="Payment" icon={<CreditCard className="w-4 h-4" />} color="green">
                 <Row label="Total" value={formatCurrency(booking.totalAmount)} highlight />
                 <Row label="Deposit" value={formatCurrency(booking.depositAmount)} />
+                <Row label="Left to collect" value={formatCurrency(balanceOf(booking))} />
                 <Row label="Method" value={booking.paymentMethod.replace(/_/g, " ")} />
-                <Row label="Status" value={booking.paymentStatus} />
+                <Row label="Status" value={booking.paymentStatus.replace("_", " ")} />
                 {booking.stripePaymentId && (
                   <Row label="Stripe ID" value={booking.stripePaymentId.slice(0, 20) + "…"} />
                 )}
